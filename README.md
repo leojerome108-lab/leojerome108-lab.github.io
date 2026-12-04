@@ -1,2 +1,21 @@
-# leojerome108.github.io
-A personal page built with claude.
+# Leo's Projects
+
+My personal website. It's live at **https://leojerome108-lab.github.io**
+
+## What's here
+- **About me:** who I am and what I'm learning
+- **Interests:** coding, AI, lacrosse, gym, reading
+- **Projects:** things I've built, like a sudoku solver and tic-tac-toe
+
+## Built with
+HTML, CSS and JavaScript, hosted on GitHub Pages. Built with help from Claude.
+
+## Files
+| File | What it does |
+|------|--------------|
+| `index.html` | The page content: text, sections and projects |
+| `style.css` | Colors, fonts and layout |
+| `script.js` | Terminal typing effect and scroll animations |
+
+## Adding a project
+In `index.html`, copy one `<article class="project">` block inside the projects section and change the text.
