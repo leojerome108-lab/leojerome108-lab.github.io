@@ -21,6 +21,7 @@
       <a href="#interests">interests</a>
       <a href="#projects">projects</a>
       <a href="#habits">habits</a>
+      <a href="#dashboard">dashboard</a>
     </nav>
   </header>
 
@@ -157,6 +158,74 @@
         </form>
       </div>
     </section>
+
+    <!-- ===== DASHBOARD ===== -->
+    <!-- Reads the same data as the habit tracker above (dashboard.js) -->
+    <section id="dashboard" class="section">
+      <h2><span class="hash">#</span> dashboard</h2>
+      <p class="habit-help">Your streaks, scores and grades, built from the boxes you check in the habit tracker.</p>
+
+      <div id="dash-empty" class="dash-empty" hidden>
+        No data yet. Check off some habits above and your dashboard will fill in.
+      </div>
+
+      <div id="dash-body">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">this week</div>
+            <div class="stat-value"><span id="stat-week">–</span><span id="stat-week-grade" class="grade"></span></div>
+            <div id="stat-change" class="stat-sub"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">best current streak</div>
+            <div class="stat-value"><span id="stat-streak">–</span></div>
+            <div id="stat-streak-habit" class="stat-sub"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">overall score</div>
+            <div class="stat-value"><span id="stat-overall">–</span><span id="stat-overall-grade" class="grade"></span></div>
+            <div id="stat-total" class="stat-sub"></div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-card">
+            <h3>🔥 streaks</h3>
+            <table class="streaks" id="streaks"></table>
+          </div>
+          <div class="dash-card">
+            <h3>📈 week by week</h3>
+            <div class="trend" id="trend"></div>
+            <div class="trend-note" id="trend-note"></div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="view-bar">
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-view="week">weekly</button>
+              <button class="tab" data-view="month">monthly</button>
+              <button class="tab" data-view="year">yearly</button>
+            </div>
+            <div class="period-nav">
+              <button class="week-btn" id="period-prev" aria-label="Previous">←</button>
+              <span id="period-title" class="week-title"></span>
+              <button class="week-btn" id="period-next" aria-label="Next">→</button>
+            </div>
+          </div>
+          <div id="view" class="view"></div>
+          <div class="legend">
+            <span class="legend-label">grades:</span>
+            <span class="grade g-A">A</span> 90%+
+            <span class="grade g-B">B</span> 80%+
+            <span class="grade g-C">C</span> 70%+
+            <span class="grade g-D">D</span> 60%+
+            <span class="grade g-F">F</span> under 60%
+          </div>
+        </div>
+      </div>
+      <div id="tip" class="tip" hidden></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -164,5 +233,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>

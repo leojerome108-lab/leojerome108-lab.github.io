@@ -70,6 +70,7 @@ function load() {
 }
 function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+  document.dispatchEvent(new Event("habits-changed")); // tells the dashboard to update
 }
 
 const data = load();
