@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profiles · Leo's Projects</title>
+  <meta name="description" content="Make your own profile on Leo's Projects and check out everyone else's.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="profiles.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="index.html" class="logo">&lt;leo/&gt;</a>
+    <nav>
+      <a href="index.html">home</a>
+      <a href="#list">profiles</a>
+      <a href="#new">make yours</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- One page, three views. The part after # in the address picks which one shows:
+         #list (everyone), #new / #edit (the form), #p/<id> (one person's profile) -->
+
+    <!-- ===== EVERYONE ===== -->
+    <section id="view-list" class="section view" hidden>
+      <h2><span class="hash">#</span> profiles</h2>
+      <p class="habit-help">Profiles made by visitors. Click one to check it out, or <a href="#new">make your own</a>.</p>
+      <div id="my-profile-bar" class="my-bar" hidden></div>
+      <div id="profile-list" class="profile-list"></div>
+    </section>
+
+    <!-- ===== ONE PROFILE ===== -->
+    <section id="view-profile" class="section view" hidden>
+      <a href="#list" class="back">← all profiles</a>
+      <div id="profile-page"></div>
+    </section>
+
+    <!-- ===== MAKE / EDIT ===== -->
+    <section id="view-form" class="section view" hidden>
+      <h2><span class="hash">#</span> <span id="form-title">make your profile</span></h2>
+      <div class="warning">
+        ⚠️ Profiles are <b>public</b>, so anyone on the internet can see them. Don't put your last name,
+        school, address, phone number, email or anything else personal. Use a nickname if you want.
+      </div>
+      <form id="profile-form" class="profile-form" autocomplete="off">
+        <label>name or nickname *
+          <input name="name" maxlength="40" required placeholder="e.g. Sam">
+        </label>
+        <label>about you
+          <textarea name="bio" maxlength="300" rows="3" placeholder="a sentence or two about you"></textarea>
+        </label>
+
+        <fieldset>
+          <legend>highlights <span class="hint">big numbers or achievements, e.g. "5:04" + "mile"</span></legend>
+          <div class="rows" data-list="highlights"></div>
+          <button type="button" class="add-row" data-add="highlights">+ highlight</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>interests</legend>
+          <div class="rows" data-list="interests"></div>
+          <button type="button" class="add-row" data-add="interests">+ interest</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>projects</legend>
+          <div class="rows" data-list="projects"></div>
+          <button type="button" class="add-row" data-add="projects">+ project</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>habits</legend>
+          <div class="rows" data-list="habits"></div>
+          <button type="button" class="add-row" data-add="habits">+ habit</button>
+          <button type="button" class="add-row" id="import-habits">↓ copy from my habit tracker</button>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="primary" id="save-btn">save profile</button>
+          <button type="button" class="danger" id="delete-btn" hidden>delete my profile</button>
+          <span id="form-msg" class="form-msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <div id="not-set-up" class="section" hidden>
+      <div class="dash-empty">Profiles aren't connected yet. Check back soon!</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>built by leo · <a href="index.html">home</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="profiles.js"></script>
+</body>
+</html>

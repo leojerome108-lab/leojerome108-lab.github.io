@@ -384,3 +384,17 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
 .highlight .icon { font-size: 1.6rem; }
 .highlight .big { font-family: var(--mono); font-size: 2.4rem; font-weight: 700; color: var(--accent); line-height: 1.2; margin: 0.3rem 0; }
 .highlight .label { font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+
+/* ===== Profiles call-to-action ===== */
+.cta {
+  background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--magenta);
+  border-radius: 10px; padding: 1.4rem;
+}
+.cta p { color: var(--muted); margin-bottom: 1rem; }
+.cta-buttons { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.cta-btn {
+  font-family: var(--mono); font-weight: 700; padding: 0.6rem 1.1rem; border-radius: 8px;
+  background: var(--magenta); color: var(--bg); border: 1px solid var(--magenta);
+}
+.cta-btn:hover { text-decoration: none; filter: brightness(1.1); }
+.cta-btn.ghost { background: transparent; color: var(--magenta); }
