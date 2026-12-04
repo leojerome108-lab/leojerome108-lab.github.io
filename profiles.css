@@ -1,0 +1,80 @@
+/* ===== Profiles page (uses the colors and cards from style.css) ===== */
+main { min-height: 70vh; }
+
+.my-bar {
+  font-family: var(--mono); font-size: 0.85rem; color: var(--muted);
+  background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--lime);
+  border-radius: 8px; padding: 0.6rem 0.9rem; margin-bottom: 1rem;
+}
+
+.profile-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.profile-card {
+  display: flex; gap: 0.9rem; align-items: flex-start;
+  background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--accent);
+  border-radius: 10px; padding: 1.1rem; color: var(--text); transition: transform 0.2s, box-shadow 0.2s;
+}
+.profile-card:hover { text-decoration: none; transform: translateY(-4px); box-shadow: 0 8px 30px color-mix(in srgb, var(--accent) 25%, transparent); }
+.profile-card h3 { color: var(--accent); font-size: 1.1rem; }
+.profile-card p { color: var(--muted); font-size: 0.9rem; }
+.pc-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem; }
+
+.avatar {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-weight: 700; font-size: 1.2rem; color: var(--bg);
+  background: linear-gradient(135deg, var(--accent, var(--cyan)), var(--magenta));
+}
+.avatar.big { width: 72px; height: 72px; font-size: 2rem; }
+
+.back { display: inline-block; font-family: var(--mono); margin-bottom: 1.5rem; }
+.pp-head { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 1rem; }
+.pp-name { font-size: 2.2rem; }
+.edit-link { font-family: var(--mono); font-size: 0.85rem; }
+.pp-section { margin-top: 2.2rem; }
+.pp-section h3 { font-family: var(--mono); font-size: 1.3rem; margin-bottom: 1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  font-family: var(--mono); font-size: 0.9rem; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 999px; padding: 0.25rem 0.8rem;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.habit-list { list-style: none; display: grid; gap: 0.4rem; }
+.habit-list li { font-family: var(--mono); padding: 0.5rem 0.8rem; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; }
+.habit-list li::before { content: "✅ "; }
+.pp-date { margin-top: 2rem; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+
+.warning {
+  background: rgba(251, 146, 60, 0.08); border: 1px solid var(--orange); border-radius: 8px;
+  padding: 0.8rem 1rem; margin-bottom: 1.5rem; font-size: 0.95rem;
+}
+.profile-form { display: grid; gap: 1.2rem; max-width: 680px; }
+.profile-form label { display: grid; gap: 0.35rem; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.profile-form input, .profile-form textarea {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); font-family: var(--sans); font-size: 1rem; padding: 0.5rem 0.7rem; width: 100%;
+}
+.profile-form input:focus, .profile-form textarea:focus { outline: none; border-color: var(--cyan); }
+.profile-form fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem 1rem; }
+.profile-form legend { font-family: var(--mono); color: var(--text); padding: 0 0.4rem; }
+.profile-form .hint { color: var(--muted); font-size: 0.75rem; }
+.rows { display: grid; gap: 0.5rem; margin-bottom: 0.6rem; }
+.row { display: flex; gap: 0.5rem; }
+.row input:first-child { flex: 1; }
+.row input + input { flex: 2; }
+.row-x { background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+.row-x:hover { color: var(--magenta); }
+.add-row {
+  font-family: var(--mono); font-size: 0.8rem; background: transparent; color: var(--cyan);
+  border: 1px dashed var(--border); border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer; margin-right: 0.4rem;
+}
+.add-row:hover { border-color: var(--cyan); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+.primary, .danger {
+  font-family: var(--mono); font-weight: 700; border-radius: 8px; padding: 0.6rem 1.2rem; cursor: pointer; border: 1px solid;
+}
+.primary { background: var(--lime); color: var(--bg); border-color: var(--lime); }
+.primary:disabled { opacity: 0.5; cursor: wait; }
+.danger { background: transparent; color: var(--magenta); border-color: var(--magenta); }
+.form-msg { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.pp-section .highlights { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.pp-section .projects { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
