@@ -184,3 +184,52 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
   .nav { padding: 0.8rem 1rem; }
   .nav nav a { margin-left: 0.9rem; font-size: 0.85rem; }
 }
+
+/* ===== Habit tracker ===== */
+.habit-help { color: var(--muted); margin-bottom: 1.2rem; }
+.habit-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--lime);
+  border-radius: 10px;
+  padding: 1.2rem;
+}
+.habit-week-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; font-family: var(--mono); }
+.week-title { color: var(--lime); font-weight: 700; }
+.week-btn, .add-habit button {
+  font-family: var(--mono);
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+.week-btn:hover, .add-habit button:hover { border-color: var(--cyan); }
+.habit-scroll { overflow-x: auto; }
+.habit-grid { border-collapse: collapse; width: 100%; font-family: var(--mono); }
+.habit-grid th, .habit-grid td { border: 1px solid var(--border); padding: 0.45rem; text-align: center; }
+.habit-grid th { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.habit-grid .day-date { display: block; font-size: 0.7rem; opacity: 0.7; }
+.habit-grid .habit-name { text-align: left; white-space: nowrap; color: var(--text); }
+.habit-grid .remove {
+  background: none; border: none; color: var(--muted); cursor: pointer;
+  margin-left: 0.4rem; font-size: 0.9rem; opacity: 0.35; font-family: var(--mono);
+}
+.habit-grid tr:hover .remove { opacity: 1; }
+.habit-grid .remove:hover, .habit-grid .remove.armed { color: var(--magenta); opacity: 1; }
+.habit-cell { cursor: pointer; user-select: none; min-width: 2.6rem; height: 2.4rem; font-size: 1.1rem; transition: background 0.15s; }
+.habit-cell:hover { background: rgba(34, 211, 238, 0.08); }
+.habit-grid .today { background: rgba(163, 230, 53, 0.08); }
+.habit-grid th.today { color: var(--lime); }
+.add-habit { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.add-habit input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--mono);
+  padding: 0.4rem 0.7rem;
+}
+.add-habit input:focus { outline: none; border-color: var(--cyan); }

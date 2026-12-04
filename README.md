@@ -6,6 +6,7 @@ My personal website. It's live at **https://leojerome108-lab.github.io**
 - **About me:** who I am and what I'm learning
 - **Interests:** AI, lacrosse, gym, friends, food, traveling
 - **Projects:** things I've built, like a sudoku solver and tic-tac-toe
+- **Habit tracker:** a weekly grid. Click once for ✅, twice for ❌, three times to clear (saved in your browser)
 
 ## Built with
 HTML, CSS and JavaScript, hosted on GitHub Pages. Built with help from Claude.
@@ -15,7 +16,7 @@ HTML, CSS and JavaScript, hosted on GitHub Pages. Built with help from Claude.
 |------|--------------|
 | `index.html` | The page content: text, sections and projects |
 | `style.css` | Colors, fonts and layout |
-| `script.js` | Terminal typing effect and scroll animations |
+| `script.js` | Terminal typing effect, scroll animations and the habit tracker |
 
 ## Adding a project
 In `index.html`, copy one `<article class="project">` block inside the projects section and change the text.

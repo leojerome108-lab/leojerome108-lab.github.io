@@ -20,6 +20,7 @@
       <a href="#about">about</a>
       <a href="#interests">interests</a>
       <a href="#projects">projects</a>
+      <a href="#habits">habits</a>
     </nav>
   </header>
 
@@ -129,6 +130,31 @@
           </div>
           <p>Something bigger is in the works. Check back soon.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- ===== HABIT TRACKER ===== -->
+    <!-- Works like the Habit Grid in my Obsidian vault. Clicks are saved in your own browser. -->
+    <section id="habits" class="section">
+      <h2><span class="hash">#</span> habit tracker</h2>
+      <p class="habit-help">
+        Make it yours: add anything you want to track and remove what you don't.
+        Click a box once for <span class="hl lime">✅</span>, twice for <span class="hl magenta">❌</span>,
+        and a third time to clear it. Your list saves in your own browser, so nobody else sees it.
+      </p>
+      <div class="habit-panel">
+        <div class="habit-week-bar">
+          <button class="week-btn" id="prev-week" aria-label="Previous week">←</button>
+          <span id="week-title" class="week-title"></span>
+          <button class="week-btn" id="next-week" aria-label="Next week">→</button>
+        </div>
+        <div class="habit-scroll">
+          <table class="habit-grid" id="habit-grid"></table>
+        </div>
+        <form id="add-habit" class="add-habit">
+          <input id="new-habit" type="text" maxlength="30" placeholder="add a habit…" autocomplete="off">
+          <button type="submit">+ add</button>
+        </form>
       </div>
     </section>
   </main>
