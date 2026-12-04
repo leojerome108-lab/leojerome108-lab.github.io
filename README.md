@@ -4,7 +4,7 @@ My personal website. It's live at **https://leojerome108-lab.github.io**
 
 ## What's here
 - **About me:** who I am and what I'm learning
-- **Interests:** coding, AI, lacrosse, gym, reading
+- **Interests:** AI, lacrosse, gym, friends, food, traveling
 - **Projects:** things I've built, like a sudoku solver and tic-tac-toe
 
 ## Built with
