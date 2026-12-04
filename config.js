@@ -3,5 +3,5 @@
 // The publishable / anon key is MEANT to be public. It's safe in a website because
 // the rules in supabase-setup.sql decide what visitors can do.
 // NEVER put the "secret" or "service_role" key here.
-const SUPABASE_URL = "PASTE_PROJECT_URL_HERE";      // looks like https://abcdefgh.supabase.co
-const SUPABASE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";  // starts with sb_publishable_ (or eyJ... for older projects)
+const SUPABASE_URL = "https://adxrzahvvbakwlkiwmgn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fjk2Ds6AuFV0wwvvIzk9Mw_CgFTj-8A";
