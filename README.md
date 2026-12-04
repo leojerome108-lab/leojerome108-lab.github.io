@@ -7,7 +7,7 @@ My personal website. It's live at **https://leojerome108-lab.github.io**
 - **Highlights:** 5:04 mile, varsity lacrosse, 185 bench, 4.8 GPA
 - **Interests:** AI, lacrosse, gym, friends, food, traveling
 - **Projects:** things I've built, like a sudoku solver and tic-tac-toe
-- **Habit tracker:** a weekly grid. Click once for ✅, twice for ❌, three times to clear (saved in your browser)
+- **Habit tracker:** a weekly grid. Click once for ✅, twice for ❌, three times to clear (saved in your browser). Each habit can have a goal: every day, N times a week (extra credit for going over), or avoid (each ✅ costs points)
 - **Dashboard:** streaks, a bar graph comparing habits, weekly/overall scores with A–F grades, a week-by-week trend, and weekly, monthly and yearly views
 
 ## Built with

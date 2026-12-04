@@ -74,6 +74,17 @@ function save() {
 }
 
 const data = load();
+
+// Goals for each habit. Types:
+//   "daily"  - aim for every day (the default)
+//   "weekly" - aim for `target` times a week; going over earns extra credit
+//   "avoid"  - something you DON'T want to do: each ✅ takes points away
+if (!data.settings) {
+  data.settings = { Gym: { type: "weekly", target: 4 }, "Spent money": { type: "avoid" } };
+}
+const goalOf = (habit) => data.settings[habit] || { type: "daily" };
+const goalLabel = (g) => (g.type === "weekly" ? `${g.target}×/wk` : g.type === "avoid" ? "avoid" : "");
+let openSettings = null; // which habit's ⚙ panel is open
 let weekStart = mondayOf(new Date());
 
 const grid = document.getElementById("habit-grid");
@@ -96,18 +107,37 @@ function renderHabits() {
 
   data.habits.forEach((habit, h) => {
     const marks = (week[habit] || "-------").padEnd(7, "-");
+    const avoid = goalOf(habit).type === "avoid" ? " avoid" : "";
     html += `<tr><td class="habit-name"></td>`;
     for (let i = 0; i < 7; i++) {
       const isToday = fmt(addDays(weekStart, i)) === today ? " today" : "";
-      html += `<td class="habit-cell${isToday}" data-h="${h}" data-i="${i}">${SHOW[marks[i]]}</td>`;
+      html += `<td class="habit-cell${isToday}${avoid}" data-h="${h}" data-i="${i}">${SHOW[marks[i]]}</td>`;
     }
     html += "</tr>";
+    if (openSettings === habit) html += `<tr class="settings-row"><td colspan="8" data-h="${h}"></td></tr>`;
   });
   grid.innerHTML = html + "</tbody>";
 
   // Put habit names in with textContent so typed names can't break the page
   grid.querySelectorAll(".habit-name").forEach((td, h) => {
-    td.textContent = data.habits[h];
+    const habit = data.habits[h];
+    td.textContent = habit;
+    const label = goalLabel(goalOf(habit));
+    if (label) {
+      const tag = document.createElement("span");
+      tag.className = `goal-tag ${goalOf(habit).type}`;
+      tag.textContent = label;
+      td.appendChild(tag);
+    }
+    const gear = document.createElement("button");
+    gear.className = "gear";
+    gear.title = "set goal";
+    gear.textContent = "⚙";
+    gear.addEventListener("click", () => {
+      openSettings = openSettings === habit ? null : habit;
+      renderHabits();
+    });
+    td.appendChild(gear);
     const btn = document.createElement("button");
     btn.className = "remove";
     btn.title = "remove habit";
@@ -119,12 +149,45 @@ function renderHabits() {
         setTimeout(() => { btn.textContent = "×"; btn.classList.remove("armed"); }, 2000);
         return;
       }
+      delete data.settings[data.habits[h]];
       data.habits.splice(h, 1);
       save();
       renderHabits();
     });
     td.appendChild(btn);
   });
+
+  // The ⚙ goal panel for one habit
+  const panel = grid.querySelector(".settings-row td");
+  if (panel) {
+    const habit = data.habits[+panel.dataset.h];
+    const g = goalOf(habit);
+    panel.innerHTML =
+      `<label>goal: <select class="goal-type">` +
+      `<option value="daily">every day</option>` +
+      `<option value="weekly">times a week</option>` +
+      `<option value="avoid">avoid it (✅ loses points)</option></select></label>` +
+      `<label class="goal-num" ${g.type === "weekly" ? "" : "hidden"}> times: <input type="number" min="1" max="7" value="${g.target || 3}"></label>` +
+      `<span class="goal-hint"></span>`;
+    const sel = panel.querySelector("select"), num = panel.querySelector("input"), hint = panel.querySelector(".goal-hint");
+    sel.value = g.type;
+    const hints = {
+      daily: "each day you check it adds to your score",
+      weekly: "hit the number for 100%, every extra time is extra credit",
+      avoid: "days without a ✅ count as wins, each ✅ takes points away",
+    };
+    hint.textContent = hints[g.type];
+    const update = () => {
+      const type = sel.value;
+      const target = Math.min(7, Math.max(1, parseInt(num.value, 10) || 1));
+      if (type === "daily") delete data.settings[habit];
+      else data.settings[habit] = type === "weekly" ? { type, target } : { type };
+      save();
+      renderHabits();
+    };
+    sel.addEventListener("change", update);
+    num.addEventListener("change", update);
+  }
 }
 
 // Removing takes two clicks: the first shows "remove?", a second within 2s removes it
