@@ -368,3 +368,19 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
 .goal-hint { display: inline-block; margin-top: 0.3rem; color: var(--muted); }
 .g-Aplus { background: var(--lime); box-shadow: 0 0 10px var(--lime); }
 .hbar-extra { font-size: 0.7rem; color: var(--lime); margin-left: 0.3rem; }
+
+/* ===== Highlights ===== */
+.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.2rem; }
+.highlight {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.4rem 1.2rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.highlight:hover { transform: translateY(-4px); box-shadow: 0 8px 30px color-mix(in srgb, var(--accent) 25%, transparent); }
+.highlight .icon { font-size: 1.6rem; }
+.highlight .big { font-family: var(--mono); font-size: 2.4rem; font-weight: 700; color: var(--accent); line-height: 1.2; margin: 0.3rem 0; }
+.highlight .label { font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
