@@ -1,9 +1,14 @@
 // ===== Dashboard =====
 // Uses the habit tracker's data from script.js (data, fmt, addDays, mondayOf, DAY_NAMES, MONTH_NAMES).
-// A day's score = habits checked ✅ that day ÷ number of habits.
+// Scoring depends on each habit's goal (set with ⚙ in the tracker, see goalOf in script.js):
+//   every day  -> % of days checked ✅
+//   N a week   -> times checked ÷ N. Over N is extra credit (up to 150%)
+//   avoid      -> % of days WITHOUT a ✅ (each ✅ takes points away)
+// A period's score is the average of its habits' scores.
 // Days before you started tracking don't count against you. Future days are skipped.
 
 const GRADES = [
+  { min: 100.5, letter: "A+" }, // only reachable with extra credit
   { min: 90, letter: "A" },
   { min: 80, letter: "B" },
   { min: 70, letter: "C" },
@@ -11,7 +16,8 @@ const GRADES = [
   { min: 0, letter: "F" },
 ];
 const gradeOf = (pct) => GRADES.find((g) => pct >= g.min).letter;
-const badge = (pct) => `<span class="grade g-${gradeOf(pct)}">${gradeOf(pct)}</span>`;
+const gradeClass = (pct) => `g-${gradeOf(pct).replace("+", "plus")}`;
+const badge = (pct) => `<span class="grade ${gradeClass(pct)}">${gradeOf(pct)}</span>`;
 const pctText = (p) => `${Math.round(p)}%`;
 
 // What's in one box: "y", "n" or "-"
@@ -38,21 +44,47 @@ function firstTrackedDay() {
 
 const todayDate = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
 
-// Returns a 0-100 score for a day, or null if that day doesn't count
-function dayScore(date, start) {
-  if (!start || date < start || date > todayDate() || data.habits.length === 0) return null;
-  const done = data.habits.filter((h) => markOn(h, date) === "y").length;
-  return (done / data.habits.length) * 100;
+const counts = (date, start) => start && date >= start && date <= todayDate();
+
+// One habit's score (0-150) over a range of days, plus the numbers behind it
+function habitResult(habit, from, to, start) {
+  let days = 0, checked = 0;
+  for (let d = from; d <= to; d = addDays(d, 1)) {
+    if (!counts(d, start)) continue;
+    days++;
+    if (markOn(habit, d) === "y") checked++;
+  }
+  if (!days) return null;
+  const g = goalOf(habit);
+  let score;
+  if (g.type === "avoid") score = ((days - checked) / days) * 100;
+  else if (g.type === "weekly") {
+    // the goal scales with the range: 4/week over a month is about 17 times.
+    // A week that's still going isn't shrunk, so 1 gym day on Monday isn't 175%.
+    const goal = (g.target * Math.max(days, 7)) / 7;
+    score = Math.min(150, (checked / goal) * 100);
+  } else score = (checked / days) * 100;
+  return { score, days, checked, goal: goalOf(habit) };
 }
 
-// Average score over a range of days (inclusive), or null if none count
+// A period's score: the average of every habit's score
 function rangeScore(from, to, start) {
+  const scores = data.habits.map((h) => habitResult(h, from, to, start)).filter(Boolean);
+  return scores.length ? scores.reduce((a, r) => a + r.score, 0) / scores.length : null;
+}
+
+// One day's score, for the day squares. "Times a week" habits only count on days you did them,
+// so rest days don't hurt. Avoid habits count as a win on days without a ✅.
+function dayScore(date, start) {
+  if (!counts(date, start) || data.habits.length === 0) return null;
   let sum = 0, n = 0;
-  for (let d = from; d <= to; d = addDays(d, 1)) {
-    const s = dayScore(d, start);
-    if (s !== null) { sum += s; n++; }
+  for (const h of data.habits) {
+    const g = goalOf(h), done = markOn(h, date) === "y";
+    if (g.type === "weekly") { if (done) { sum += 100; n++; } }
+    else if (g.type === "avoid") { sum += done ? 0 : 100; n++; }
+    else { sum += done ? 100 : 0; n++; }
   }
-  return n ? sum / n : null;
+  return n ? sum / n : 0;
 }
 
 function level(score) {
@@ -66,8 +98,36 @@ function level(score) {
 
 // Current streak counts back from today. If today isn't checked yet, it starts from yesterday
 // so your streak doesn't look broken in the morning.
+// Avoid habits: days in a row WITHOUT a ✅. Times-a-week habits: weeks in a row that hit the goal.
 function streaks(habit, start) {
   const today = todayDate();
+  const g = goalOf(habit);
+  if (g.type === "avoid") {
+    let current = 0, best = 0, run = 0;
+    for (let d = today; d >= start && markOn(habit, d) !== "y"; d = addDays(d, -1)) current++;
+    for (let day = start; day <= today; day = addDays(day, 1)) {
+      run = markOn(habit, day) !== "y" ? run + 1 : 0;
+      best = Math.max(best, run);
+    }
+    return { current, best, unit: "day" };
+  }
+  if (g.type === "weekly") {
+    const hit = (mon) => {
+      let n = 0;
+      for (let i = 0; i < 7; i++) if (markOn(habit, addDays(mon, i)) === "y") n++;
+      return n >= g.target;
+    };
+    const firstMon = mondayOf(start), thisMon = mondayOf(today);
+    let current = 0;
+    let mon = hit(thisMon) ? thisMon : addDays(thisMon, -7);
+    while (mon >= firstMon && hit(mon)) { current++; mon = addDays(mon, -7); }
+    let best = 0, run = 0;
+    for (let m = firstMon; m <= thisMon; m = addDays(m, 7)) {
+      run = hit(m) ? run + 1 : 0;
+      best = Math.max(best, run);
+    }
+    return { current, best, unit: "wk" };
+  }
   let current = 0;
   let d = markOn(habit, today) === "y" ? today : addDays(today, -1);
   while (d >= start && markOn(habit, d) === "y") { current++; d = addDays(d, -1); }
@@ -76,7 +136,7 @@ function streaks(habit, start) {
     run = markOn(habit, day) === "y" ? run + 1 : 0;
     best = Math.max(best, run);
   }
-  return { current, best };
+  return { current, best, unit: "day" };
 }
 
 // ---------- rendering ----------
@@ -111,12 +171,15 @@ function renderDashboard() {
   $("stat-overall").textContent = all === null ? "–" : pctText(all);
   $("stat-overall-grade").outerHTML = `<span id="stat-overall-grade">${all === null ? "" : badge(all)}</span>`;
   let checks = 0;
-  for (const week of Object.values(data.weeks)) for (const m of Object.values(week)) checks += (m.match(/y/g) || []).length;
+  for (const week of Object.values(data.weeks))
+    for (const [h, m] of Object.entries(week))
+      if (goalOf(h).type !== "avoid") checks += (m.match(/y/g) || []).length; // avoid ✅s aren't wins
   $("stat-total").textContent = `${checks} ✅ since ${MONTH_NAMES[start.getMonth()]} ${start.getDate()}`;
 
   // streaks
   const rows = data.habits.map((h) => ({ h, ...streaks(h, start) }));
-  const top = rows.reduce((a, b) => (b.current > (a ? a.current : -1) ? b : a), null);
+  const dayRows = rows.filter((r) => r.unit === "day");
+  const top = dayRows.reduce((a, b) => (b.current > (a ? a.current : -1) ? b : a), null);
   $("stat-streak").textContent = top ? `${top.current} day${top.current === 1 ? "" : "s"}` : "–";
   $("stat-streak-habit").textContent = top && top.current > 0 ? top.h : "check a habit today to start one";
 
@@ -128,7 +191,8 @@ function renderDashboard() {
     name.textContent = r.h; // textContent so typed names can't break the page
     tr.appendChild(name);
     tr.insertAdjacentHTML("beforeend",
-      `<td class="${r.current > 0 ? "fire" : ""}">${r.current > 0 ? "🔥 " : ""}${r.current}</td><td>${r.best}</td>`);
+      `<td class="${r.current > 0 ? "fire" : ""}">${r.current > 0 ? "🔥 " : ""}${r.current}${r.unit === "wk" ? " wk" : ""}</td>` +
+      `<td>${r.best}${r.unit === "wk" ? " wk" : ""}</td>`);
     table.appendChild(tr);
   });
 
@@ -154,7 +218,7 @@ function renderTrend(start, thisMon) {
       const g = gradeOf(w.score);
       bars += `<div class="trend-col" data-tip="Week of ${label}\n${pctText(w.score)} · grade ${g}">` +
         `${isLast ? `<div class="trend-val">${pctText(w.score)}</div>` : ""}` +
-        `<div class="trend-bar g-${g}" style="height:${Math.max(2, w.score)}%"></div></div>`;
+        `<div class="trend-bar ${gradeClass(w.score)}" style="height:${Math.max(2, Math.min(100, w.score))}%"></div></div>`;
     }
     labels += `<span>${label}</span>`;
   });
@@ -239,7 +303,7 @@ function renderView(start, today) {
       const ws = rangeScore(mon, addDays(mon, 6), start);
       grid += ws === null
         ? '<div class="ygrade"></div>'
-        : `<div class="ygrade g-${gradeOf(ws)}" data-tip="Week of ${mon.getMonth() + 1}/${mon.getDate()}\n${pctText(ws)} · grade ${gradeOf(ws)}"></div>`;
+        : `<div class="ygrade ${gradeClass(ws)}" data-tip="Week of ${mon.getMonth() + 1}/${mon.getDate()}\n${pctText(ws)} · grade ${gradeOf(ws)}"></div>`;
       const m = addDays(mon, 3).getMonth(); // label a month on its first full-ish week
       months += `<span>${m !== lastMonth ? MONTH_NAMES[m] : ""}</span>`;
       lastMonth = m;
@@ -259,28 +323,28 @@ function renderBars(start, today) {
   else if (barRange === "month") from = new Date(today.getFullYear(), today.getMonth(), 1);
   else from = start;
   if (from < start) from = start;
-  let days = 0;
-  for (let d = from; d <= today; d = addDays(d, 1)) days++;
-  const rows = data.habits.map((h) => {
-    let done = 0;
-    for (let d = from; d <= today; d = addDays(d, 1)) if (markOn(h, d) === "y") done++;
-    return { h, done, pct: days ? (done / days) * 100 : 0 };
-  });
   const box = $("habit-bars");
   box.innerHTML = "";
-  if (!days) { box.textContent = "no days tracked in this range yet"; return; }
-  rows.forEach((r) => {
-    const g = gradeOf(r.pct);
+  const rows = data.habits.map((h) => ({ h, r: habitResult(h, from, today, start) })).filter((x) => x.r);
+  if (!rows.length) { box.textContent = "no days tracked in this range yet"; return; }
+  rows.forEach(({ h, r }) => {
+    const g = gradeOf(r.score);
+    const plural = (n) => (n === 1 ? "" : "s");
+    let detail;
+    if (r.goal.type === "avoid") detail = `✅ on ${r.checked} of ${r.days} day${plural(r.days)} (each one costs points)`;
+    else if (r.goal.type === "weekly") detail = `${r.checked} time${plural(r.checked)}, goal ${r.goal.target}×/week`;
+    else detail = `${r.checked} of ${r.days} day${plural(r.days)}`;
     const row = document.createElement("div");
     row.className = "hbar-row";
-    row.dataset.tip = `${r.h}\n${r.done} of ${days} day${days === 1 ? "" : "s"} · grade ${g}`;
+    row.dataset.tip = `${h}\n${detail}\n${pctText(r.score)} · grade ${g}`;
     const name = document.createElement("span");
     name.className = "hbar-name";
-    name.textContent = r.h; // textContent so typed names can't break the page
+    name.textContent = h; // textContent so typed names can't break the page
     row.appendChild(name);
+    const extra = r.score > 100 ? `<span class="hbar-extra">+${Math.round(r.score - 100)}% extra</span>` : "";
     row.insertAdjacentHTML("beforeend",
-      `<div class="hbar-track"><div class="hbar g-${g}" style="width:${Math.max(r.pct, 1)}%"></div></div>` +
-      `<span class="hbar-val">${pctText(r.pct)}</span><span class="grade g-${g}">${g}</span>`);
+      `<div class="hbar-track"><div class="hbar ${gradeClass(r.score)}" style="width:${Math.max(Math.min(r.score, 100), 1)}%"></div></div>` +
+      `<span class="hbar-val">${pctText(r.score)}${extra}</span>${badge(r.score)}`);
     box.appendChild(row);
   });
 }
