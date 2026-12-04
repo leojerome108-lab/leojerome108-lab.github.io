@@ -233,3 +233,115 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
   padding: 0.4rem 0.7rem;
 }
 .add-habit input:focus { outline: none; border-color: var(--cyan); }
+
+/* ===== Dashboard ===== */
+.dash-empty {
+  background: var(--panel); border: 1px dashed var(--border); border-radius: 10px;
+  padding: 2rem; text-align: center; color: var(--muted); font-family: var(--mono);
+}
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.stat, .dash-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.2rem;
+}
+.stat-label { font-family: var(--mono); color: var(--muted); font-size: 0.8rem; }
+.stat-value { font-size: 2.2rem; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; line-height: 1.3; }
+.stat-sub { color: var(--muted); font-size: 0.85rem; font-family: var(--mono); }
+.up { color: var(--lime); } .down { color: var(--magenta); }
+
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.dash-card h3 { font-family: var(--mono); font-size: 1rem; margin-bottom: 0.8rem; }
+
+/* grade badges: the letter is always shown, so color is never the only signal */
+.grade {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.6em; height: 1.6em; border-radius: 6px;
+  font-family: var(--mono); font-weight: 700; font-size: 0.8rem; color: #0a0d18;
+}
+.stat-value .grade { font-size: 1rem; }
+.g-A { background: var(--lime); }
+.g-B { background: var(--cyan); }
+.g-C { background: var(--yellow); }
+.g-D { background: var(--orange); }
+.g-F { background: var(--magenta); }
+
+.streaks { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.9rem; }
+.streaks th { color: var(--muted); font-weight: 400; text-align: right; font-size: 0.75rem; padding-bottom: 0.3rem; }
+.streaks th:first-child, .streaks td:first-child { text-align: left; }
+.streaks td { padding: 0.35rem 0; text-align: right; border-top: 1px solid var(--border); }
+.streaks .fire { color: var(--orange); font-weight: 700; }
+
+/* week-by-week bars */
+.trend { display: flex; align-items: flex-end; gap: 6px; height: 150px; border-bottom: 1px solid var(--border); }
+.trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; cursor: default; }
+.trend-bar { width: 100%; max-width: 34px; border-radius: 4px 4px 0 0; min-height: 2px; }
+.trend-val { font-family: var(--mono); font-size: 0.7rem; color: var(--text); margin-bottom: 3px; }
+.trend-labels { display: flex; gap: 6px; }
+.trend-labels span { flex: 1; text-align: center; font-family: var(--mono); font-size: 0.65rem; color: var(--muted); }
+.trend-note { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; }
+
+/* view switcher */
+.view-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+.tabs { display: flex; gap: 0.4rem; }
+.tab {
+  font-family: var(--mono); background: transparent; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem 0.8rem; cursor: pointer;
+}
+.tab.active { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+.period-nav { display: flex; align-items: center; gap: 0.6rem; }
+.view { overflow-x: auto; }
+
+/* daily heat cells: one hue, brighter = more habits done */
+.cell { border-radius: 4px; background: var(--border); }
+.cell.l1 { background: rgba(163, 230, 53, 0.22); }
+.cell.l2 { background: rgba(163, 230, 53, 0.45); }
+.cell.l3 { background: rgba(163, 230, 53, 0.7); }
+.cell.l4 { background: var(--lime); }
+.cell.future { background: transparent; border: 1px dashed var(--border); }
+.cell.none { background: rgba(35, 42, 68, 0.5); }
+
+/* weekly view */
+.week-view { display: grid; grid-template-columns: repeat(7, minmax(70px, 1fr)); gap: 8px; }
+.day-tile { padding: 0.7rem 0.5rem; text-align: center; font-family: var(--mono); min-height: 110px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+.day-tile .dname { font-size: 0.8rem; color: var(--text); }
+.day-tile .dpct { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+.cell.l3 .dname, .cell.l4 .dname, .cell.l3 .dpct, .cell.l4 .dpct { color: #0a0d18; }
+
+/* monthly view */
+.month-view { display: grid; grid-template-columns: repeat(7, minmax(36px, 1fr)) 70px; gap: 6px; font-family: var(--mono); }
+.month-view .mh { color: var(--muted); font-size: 0.75rem; text-align: center; }
+.month-view .mday { aspect-ratio: 1; display: flex; align-items: flex-start; justify-content: flex-start; padding: 4px 6px; font-size: 0.75rem; color: var(--text); }
+.month-view .mday.l3, .month-view .mday.l4 { color: #0a0d18; }
+.month-view .mday.out { opacity: 0.25; }
+.month-view .wgrade { display: flex; align-items: center; justify-content: center; }
+
+/* yearly view */
+.year-wrap { display: inline-block; font-family: var(--mono); }
+.year-months { display: grid; grid-auto-flow: column; grid-auto-columns: 13px; gap: 3px; margin-left: 34px; font-size: 0.65rem; color: var(--muted); height: 1rem; }
+.year-body { display: flex; gap: 6px; }
+.year-days { display: grid; grid-template-rows: repeat(7, 13px); gap: 3px; font-size: 0.6rem; color: var(--muted); width: 28px; }
+.year-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 13px) 16px; grid-auto-columns: 13px; gap: 3px; }
+.year-grid .cell { width: 13px; height: 13px; border-radius: 3px; }
+.year-grid .ygrade { width: 13px; height: 13px; border-radius: 3px; margin-top: 3px; }
+.year-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
+
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 1rem; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.legend .grade { font-size: 0.7rem; margin-left: 0.4rem; }
+
+.tip {
+  position: fixed; z-index: 50; pointer-events: none;
+  background: #1b2138; border: 1px solid var(--border); border-radius: 6px;
+  padding: 0.4rem 0.6rem; font-family: var(--mono); font-size: 0.75rem; color: var(--text);
+  white-space: pre; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+.month-view { max-width: 560px; }
+.day-tile .grade, .month-view .grade { box-shadow: 0 0 0 2px #0a0d18; }
+
+/* habits compared bar graph */
+.bars-card { margin-bottom: 1rem; }
+.bars-card .view-bar h3 { margin: 0; }
+.habit-bars { display: flex; flex-direction: column; gap: 0.6rem; }
+.hbar-row { display: grid; grid-template-columns: minmax(80px, 140px) 1fr 3.2rem 1.6em; align-items: center; gap: 0.7rem; font-family: var(--mono); font-size: 0.85rem; }
+.hbar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hbar-track { height: 18px; background: rgba(35, 42, 68, 0.5); border-radius: 0 4px 4px 0; }
+.hbar { height: 100%; border-radius: 0 4px 4px 0; transition: width 0.4s; }
+.hbar-val { text-align: right; color: var(--text); }
