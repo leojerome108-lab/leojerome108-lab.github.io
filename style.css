@@ -335,3 +335,13 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
 }
 .month-view { max-width: 560px; }
 .day-tile .grade, .month-view .grade { box-shadow: 0 0 0 2px #0a0d18; }
+
+/* habits compared bar graph */
+.bars-card { margin-bottom: 1rem; }
+.bars-card .view-bar h3 { margin: 0; }
+.habit-bars { display: flex; flex-direction: column; gap: 0.6rem; }
+.hbar-row { display: grid; grid-template-columns: minmax(80px, 140px) 1fr 3.2rem 1.6em; align-items: center; gap: 0.7rem; font-family: var(--mono); font-size: 0.85rem; }
+.hbar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hbar-track { height: 18px; background: rgba(35, 42, 68, 0.5); border-radius: 0 4px 4px 0; }
+.hbar { height: 100%; border-radius: 0 4px 4px 0; transition: width 0.4s; }
+.hbar-val { text-align: right; color: var(--text); }

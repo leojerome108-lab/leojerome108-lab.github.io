@@ -133,6 +133,7 @@ function renderDashboard() {
   });
 
   renderTrend(start, thisMon);
+  renderBars(start, today);
   renderView(start, today);
 }
 
@@ -250,10 +251,52 @@ function renderView(start, today) {
   }
 }
 
-// tabs + period arrows
-document.querySelectorAll(".tab").forEach((tab) =>
+// Bar graph: % of days each habit was checked ✅ in the chosen range
+let barRange = "week";
+function renderBars(start, today) {
+  let from;
+  if (barRange === "week") from = mondayOf(today);
+  else if (barRange === "month") from = new Date(today.getFullYear(), today.getMonth(), 1);
+  else from = start;
+  if (from < start) from = start;
+  let days = 0;
+  for (let d = from; d <= today; d = addDays(d, 1)) days++;
+  const rows = data.habits.map((h) => {
+    let done = 0;
+    for (let d = from; d <= today; d = addDays(d, 1)) if (markOn(h, d) === "y") done++;
+    return { h, done, pct: days ? (done / days) * 100 : 0 };
+  });
+  const box = $("habit-bars");
+  box.innerHTML = "";
+  if (!days) { box.textContent = "no days tracked in this range yet"; return; }
+  rows.forEach((r) => {
+    const g = gradeOf(r.pct);
+    const row = document.createElement("div");
+    row.className = "hbar-row";
+    row.dataset.tip = `${r.h}\n${r.done} of ${days} day${days === 1 ? "" : "s"} · grade ${g}`;
+    const name = document.createElement("span");
+    name.className = "hbar-name";
+    name.textContent = r.h; // textContent so typed names can't break the page
+    row.appendChild(name);
+    row.insertAdjacentHTML("beforeend",
+      `<div class="hbar-track"><div class="hbar g-${g}" style="width:${Math.max(r.pct, 1)}%"></div></div>` +
+      `<span class="hbar-val">${pctText(r.pct)}</span><span class="grade g-${g}">${g}</span>`);
+    box.appendChild(row);
+  });
+}
+document.querySelectorAll("#bar-tabs .tab").forEach((tab) =>
   tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+    document.querySelectorAll("#bar-tabs .tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    barRange = tab.dataset.range;
+    renderDashboard();
+  })
+);
+
+// tabs + period arrows
+document.querySelectorAll("#view-tabs .tab").forEach((tab) =>
+  tab.addEventListener("click", () => {
+    document.querySelectorAll("#view-tabs .tab").forEach((t) => t.classList.remove("active"));
     tab.classList.add("active");
     view = tab.dataset.view;
     offset = 0;

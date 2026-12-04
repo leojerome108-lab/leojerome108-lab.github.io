@@ -200,9 +200,21 @@
           </div>
         </div>
 
+        <div class="dash-card bars-card">
+          <div class="view-bar">
+            <h3>📊 habits compared</h3>
+            <div class="tabs" id="bar-tabs">
+              <button class="tab active" data-range="week">this week</button>
+              <button class="tab" data-range="month">this month</button>
+              <button class="tab" data-range="all">all time</button>
+            </div>
+          </div>
+          <div id="habit-bars" class="habit-bars"></div>
+        </div>
+
         <div class="dash-card">
           <div class="view-bar">
-            <div class="tabs" role="tablist">
+            <div class="tabs" id="view-tabs" role="tablist">
               <button class="tab active" data-view="week">weekly</button>
               <button class="tab" data-view="month">monthly</button>
               <button class="tab" data-view="year">yearly</button>
