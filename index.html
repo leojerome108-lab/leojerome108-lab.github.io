@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leo's Projects</title>
+  <meta name="description" content="Leo's projects: code, AI, and things I'm building.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <a href="#top" class="logo">&lt;leo/&gt;</a>
+    <nav>
+      <a href="#about">about</a>
+      <a href="#interests">interests</a>
+      <a href="#projects">projects</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <h1 class="title"><span class="gradient-text">Leo's Projects</span></h1>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="terminal-name">~/leo</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="prompt">$</span> whoami</p>
+          <p class="output"><span id="typed"></span><span class="cursor">▋</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+      <h2><span class="hash">#</span> about me</h2>
+      <!-- Edit this paragraph to say whatever you want about yourself -->
+      <p class="about-text">
+        Hey, I'm Leo. I'm a student who likes building things with code. I've worked with
+        <span class="hl cyan">Java</span> and <span class="hl magenta">Python</span>, made a few websites,
+        and taken classes in web development and AI. Right now I'm learning to use
+        <span class="hl lime">GitHub</span> and AI tools to build bigger projects, starting
+        small and leveling up. This site is where I keep track of what I make.
+      </p>
+    </section>
+
+    <!-- ===== INTERESTS ===== -->
+    <section id="interests" class="section">
+      <h2><span class="hash">#</span> interests</h2>
+      <div class="cards interests">
+        <div class="card" style="--accent: var(--cyan)">
+          <div class="icon">💻</div>
+          <h3>Coding</h3>
+          <p>Building websites, games and small tools.</p>
+        </div>
+        <div class="card" style="--accent: var(--magenta)">
+          <div class="icon">🤖</div>
+          <h3>AI</h3>
+          <p>Learning how AI works and how to build with it.</p>
+        </div>
+        <div class="card" style="--accent: var(--lime)">
+          <div class="icon">🥍</div>
+          <h3>Lacrosse</h3>
+          <p>On the field whenever I can be.</p>
+        </div>
+        <div class="card" style="--accent: var(--orange)">
+          <div class="icon">🏋️</div>
+          <h3>Gym</h3>
+          <p>Training and tracking progress.</p>
+        </div>
+        <div class="card" style="--accent: var(--violet)">
+          <div class="icon">📚</div>
+          <h3>Reading</h3>
+          <p>Always have a book going.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="section">
+      <h2><span class="hash">#</span> projects</h2>
+      <div class="cards projects">
+        <!-- To add a project: copy one <article> block and change the text -->
+        <article class="project" style="--accent: var(--cyan)">
+          <div class="project-head">
+            <h3>Sudoku Solver</h3>
+            <span class="status done">done</span>
+          </div>
+          <p>A program that solves any sudoku puzzle automatically using a backtracking algorithm.</p>
+          <div class="tags"><span>algorithms</span><span>logic</span></div>
+        </article>
+
+        <article class="project" style="--accent: var(--magenta)">
+          <div class="project-head">
+            <h3>Tic-Tac-Toe</h3>
+            <span class="status done">done</span>
+          </div>
+          <p>The classic game, built from scratch. Two players take turns and it detects wins and draws.</p>
+          <div class="tags"><span>game</span><span>logic</span></div>
+        </article>
+
+        <article class="project" style="--accent: var(--lime)">
+          <div class="project-head">
+            <h3>This Website</h3>
+            <span class="status live">live</span>
+          </div>
+          <p>My personal site, built with HTML, CSS and JavaScript and hosted on GitHub Pages.</p>
+          <div class="tags"><span>html</span><span>css</span><span>javascript</span></div>
+          <a class="link" href="https://github.com/leojerome108-lab/leojerome108-lab.github.io" target="_blank" rel="noopener">view code →</a>
+        </article>
+
+        <article class="project coming" style="--accent: var(--orange)">
+          <div class="project-head">
+            <h3>Next Project</h3>
+            <span class="status soon">loading…</span>
+          </div>
+          <p>Something bigger is in the works. Check back soon.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>built by leo · <a href="https://github.com/leojerome108-lab" target="_blank" rel="noopener">github</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
