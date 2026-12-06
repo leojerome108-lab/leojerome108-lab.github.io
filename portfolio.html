@@ -104,7 +104,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="tcard scroll"><table><thead><tr><th>Holding</th><th>Price</th><th>Today</th><th>Value</th><th class="hide-sm">Share</th><th>Gain</th><th class="hide-sm">1 month</th></tr></thead><tbody id="tb"><tr><td colspan="7" class="note">Loading…</td></tr></tbody></table></div>
   <p class="note">Tap a holding for its chart and forecast. Gain is against what you paid.</p>
   <div class="cols" style="margin-top:20px">
-    <div class="card"><h2>Prices</h2><p class="note">Closing prices, news and forecasts refresh automatically every weekday at 5:23 PM Eastern (4:23 PM Central). This page is a copy of my Claude portfolio, updated when Claude syncs it.</p><p class="note" id="syncNote"></p><button class="act" id="btnPx" hidden>Update prices now</button><div class="msg" id="pxMsg" role="status"></div></div>
+    <div class="card"><h2>Prices</h2><p class="note">Closing prices, news and forecasts refresh automatically every weekday at 5:23 PM Eastern (4:23 PM Central). Prices come from Yahoo Finance, synced from my Claude portfolio every hour while the market is open (weekdays 10 AM to 4 PM Eastern).</p><p class="note" id="syncNote"></p><button class="act" id="btnPx" hidden>Update prices now</button><div class="msg" id="pxMsg" role="status"></div></div>
     <div class="card" hidden><h2>Record a buy or sell</h2>
       <form id="trade"><div class="row">
         <div><label for="tSide">Type</label><select id="tSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></div>
@@ -359,12 +359,17 @@ $("btnPx").addEventListener("click",async()=>{
   const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
   withTimeout(fetch("history.json").then(r=>r.ok?r.json():null).catch(()=>null),10000).then(d=>{ HX=d; if(!d) $("pChart").innerHTML='<p class="note">Price history didn\'t load. Reload to try again.</p>'; renderAll(); route(); });
   libReady.then(()=>{ pCh=mkChart($("pChart")); if(pCh) pChg=rangeBar($("pRng"),pR,r=>{pR=r;drawPortfolio();}); drawPortfolio(); if(!$("v-holding").hidden&&curSym) renderHolding(curSym); });
-  const data=await withTimeout(fetch("portfolio-data.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),10000);
-  clearTimeout(timer);
-  if(!data){ $("asof").textContent="Couldn't load the portfolio data. Reload to try again."; return; }
-  hLoaded=true; H=data.holdings; P=data.prices; CL=data.closes||{}; INS=data.insights;
-  if(data.syncedAt) $("syncNote").textContent="Last synced "+new Date(data.syncedAt).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+".";
-  renderAll();
+  const load=async first=>{
+    const data=await withTimeout(fetch("portfolio-data.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),10000);
+    if(first) clearTimeout(timer);
+    if(!data){ if(first) $("asof").textContent="Couldn't load the portfolio data. Reload to try again."; return; }
+    hLoaded=true; H=data.holdings; P=data.prices; CL=data.closes||{}; INS=data.insights;
+    if(data.syncedAt) $("syncNote").textContent="Last synced "+new Date(data.syncedAt).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+". Prices update hourly while the market is open, and this page checks for new ones every 5 minutes.";
+    renderAll();
+  };
+  await load(true);
+  setInterval(()=>{ if(!document.hidden) load(false); },5*60*1000);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) load(false); });
 })();
 }
 </script>

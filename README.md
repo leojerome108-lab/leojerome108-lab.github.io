@@ -29,6 +29,7 @@ HTML, CSS and JavaScript, hosted on GitHub Pages. Built with help from Claude.
 | `portfolio.html` | The portfolio page (charts, holdings, calendar, news) |
 | `portfolio-data.json` | Holdings, prices and news shown on the portfolio page. Update this to refresh it |
 | `history.json` | A year of daily prices for each holding, used by the charts |
+| `tools/sync_portfolio.py` | Builds `portfolio-data.json` from the Claude portfolio. A scheduled Claude task runs it every hour while the market is open |
 | `tools/patch_portfolio.py` | Turns a fresh copy of the Claude portfolio page into the website version |
 | `dashboard.js` | Streaks, scores, grades and the weekly/monthly/yearly views |
 
