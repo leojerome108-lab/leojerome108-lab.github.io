@@ -1,7 +1,8 @@
 // Typing effect in the terminal: edit these lines to change what it types
 const lines = [
   "Leo: student, coder, builder.",
-  "learning AI + GitHub.",
+  "11th grader at Lane Tech, Chicago.",
+  "founder of Nodefront.",
   "building something new every week.",
 ];
 

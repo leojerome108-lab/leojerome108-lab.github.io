@@ -118,6 +118,11 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
 .hash { color: var(--magenta); }
 
 .about-text { font-size: 1.15rem; max-width: 720px; color: var(--text); }
+.about-text + .about-text { margin-top: 1rem; }
+.about-grid { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: start; }
+.about-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 2px solid var(--cyan); display: block; }
+.about-photo.placeholder { display: grid; place-items: center; border-style: dashed; color: var(--cyan); font-family: var(--mono); font-size: 0.85rem; background: rgba(34, 211, 238, 0.06); }
+@media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } .about-photo { max-width: 220px; } }
 .hl { font-family: var(--mono); font-weight: 700; }
 .hl.cyan { color: var(--cyan); } .hl.magenta { color: var(--magenta); } .hl.lime { color: var(--lime); }
 
