@@ -12,7 +12,7 @@ My personal website. It's live at **https://leojerome108-lab.github.io**
 
 - **Portfolio** (`portfolio.html`): my stock portfolio with total value, charts, a gain/loss calendar, news and analyst forecasts. A read-only copy of my Claude portfolio page
 
-- **Greystone Web Co.** (`greystone/`): my web design business site, with example sites in `greystone/demos/`. The contact email is set at the bottom of `greystone/index.html` (`CONTACT_EMAIL`)
+- **Nodefront** (formerly Greystone Web Co.): my web design business now lives in its own repo, [leojerome108-lab/nodefront](https://github.com/leojerome108-lab/nodefront), at http://nodefront.com.co. The `greystone/` folder here only holds redirects so old links keep working
 
 - **Profiles** (`profiles.html`): visitors make their own public profile (highlights, interests, projects, habits) and browse everyone else's. Stored in a free Supabase database
 
