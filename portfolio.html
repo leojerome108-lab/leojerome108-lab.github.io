@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leo's portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, light; the total and today's move first.
+   IDEA: a clean broker app on paper-white: soft cards, one green accent, charts like a fine-line print.
+   PICTURE: the large value chart with a soft gradient fill and range pills; an allocation bar under the total.
+   COLOUR and TYPE: white and mist-grey ground, ink #0f1f1b, emerald #0a8f5b for gains, coral #e5533d for losses; Inter Tight + Inter.
+   LAYOUT: hero total with figure cards, sticky pill tabs, chart card, table card, calendar grid. */
+:root{color-scheme:light;--bg:#f6f8f7;--paper:#fff;--ink:#0f1f1b;--mute:#6b7a76;--rule:#e7ecea;--accent:#0a8f5b;--accent-soft:#e3f4ec;--up:#0a8f5b;--down:#e5533d;--card:#fff;--shadow:0 1px 2px rgba(15,31,27,.04),0 8px 24px rgba(15,31,27,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.top{background:radial-gradient(1200px 300px at 85% -40%,#d9f3e6 0%,transparent 60%),var(--paper);border-bottom:1px solid var(--rule)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0}h2{font-size:22px;margin-bottom:12px}h3{font-size:17px;margin-bottom:8px}
+.hero{font:700 clamp(40px,6vw,64px)/1 "Inter Tight";letter-spacing:-.03em;margin:10px 0 4px;white-space:nowrap}
+.asof{color:var(--mute);margin:6px 0 0;font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);background:rgba(246,248,247,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--rule);scrollbar-width:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;font:600 14px Inter;padding:8px 14px;border-radius:999px;min-height:38px;display:flex;align-items:center;transition:background .15s,color .15s}
+nav a:hover{color:var(--ink);background:#eef2f0}nav a.on{background:var(--ink);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
+.f{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}.f .k{font-size:13px;color:var(--mute)}
+.f .v{font:700 clamp(22px,2.8vw,28px)/1.2 "Inter Tight";white-space:nowrap;letter-spacing:-.02em}.f .s{font-size:14px;color:var(--mute);white-space:nowrap}
+.alloc{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px;margin-top:18px}.alloc i{display:block;height:100%}
+.allocl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:8px}.allocl span{white-space:nowrap}.allocl b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.term{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.rng{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:10px;align-items:center;background:var(--bg);border-radius:999px;padding:3px;width:max-content;max-width:100%}
+.rng button{background:transparent;color:var(--mute);border:0;font:600 13px Inter;padding:6px 12px;border-radius:999px;min-height:34px;cursor:pointer}
+.rng button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(15,31,27,.12)}
+.rng .chg{margin-left:10px;margin-right:8px;font:600 14px Inter;white-space:nowrap}
+.chart{height:clamp(260px,40vh,400px)}
+.note{font-size:13px;color:var(--mute)}
+.tcard{background:var(--paper);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);padding:6px 8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:500;color:var(--mute);text-align:right;padding:10px;border-bottom:1px solid var(--rule)}
+td{padding:12px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td b{font:600 15px "Inter Tight"}td small{display:block;color:var(--mute);font-size:12px}
+tr.lnk{cursor:pointer}tr.lnk:hover td{background:#f8faf9}
+.tick{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font:700 11px Inter;margin-right:10px;vertical-align:middle;flex:none}
+.hold{display:flex;align-items:center}
+.spark{width:90px;height:28px;display:block;margin-left:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:16px 0}
+.kv div{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}.kv span{display:block;font-size:12px;color:var(--mute)}.kv b{font:600 18px "Inter Tight";white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.mon{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.mon h3{display:flex;justify-content:space-between;gap:8px;font-size:15px}.mon h3 span{font:600 13px Inter;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.4fr);gap:3px;font-size:12px}
+.grid .hd{color:var(--mute);text-align:center;padding:2px 0;font-size:11px}
+.grid .c{aspect-ratio:1.1;border-radius:6px;padding:3px 5px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);background:var(--bg)}
+.grid .c.x{background:transparent;color:#b7c2bf}.grid .c i{font-style:normal;opacity:.6;font-size:10px}
+.grid .c b{font:600 11px Inter;white-space:nowrap;overflow:hidden}
+.grid .wk{border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding:0 5px;font:600 11px Inter;white-space:nowrap;color:var(--ink);overflow:hidden}
+.legend{display:flex;gap:3px;align-items:center;font-size:12px;color:var(--mute);margin:8px 0 16px;flex-wrap:wrap}.legend i{width:22px;height:10px;border-radius:3px;display:inline-block}
+.news a{color:var(--ink);text-decoration:none;font-weight:500}.news a:hover{color:var(--accent);text-decoration:underline}
+.news li,#nSug li{margin-bottom:12px}.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--mute);white-space:nowrap}
+button.act{font:600 15px Inter;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer;margin-top:10px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}button:disabled{opacity:.45;cursor:default}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:16px Inter;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus{border-color:var(--accent);background:var(--paper);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.msg{font-size:13px;margin-top:8px;color:var(--mute);min-height:1.4em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px}
+[hidden]{display:none!important}.scroll{overflow-x:auto}ul{padding-left:18px;margin:6px 0}
+@media(prefers-reduced-motion:no-preference){main section:not([hidden]){animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media(max-width:600px){table{font-size:13px}.hide-sm{display:none}.row{grid-template-columns:1fr 1fr}.grid .c b{font-size:9px}.tick{display:none}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <p style="margin:0 0 10px"><a href="index.html" style="color:var(--mute);text-decoration:none;font:600 14px Inter">← back to leo's site</a></p>
+  <h1>Leo's portfolio</h1>
+  <div class="hero" id="fTotal">—</div>
+  <p class="asof" id="asof">Loading…</p>
+  <div class="figs">
+    <div class="f"><div class="k">Today</div><div class="v" id="fDay">—</div><div class="s" id="fDayPct"></div></div>
+    <div class="f"><div class="k">All-time gain on stocks</div><div class="v" id="fGain">—</div><div class="s" id="fGainPct"></div></div>
+    <div class="f"><div class="k">Cash</div><div class="v" id="fCash">—</div><div class="s">Money market</div></div>
+  </div>
+  <div class="alloc" id="alloc" aria-label="Share of account by holding"></div>
+  <div class="allocl" id="allocl"></div>
+</div></header>
+<nav id="nav" aria-label="Sections"><a href="#overview" data-h="overview">Overview</a><a href="#calendar" data-h="calendar">Calendar</a><a href="#news" data-h="news">News &amp; forecasts</a></nav>
+
+<main>
+<section id="v-overview" class="band"><div class="wrap">
+  <div class="term">
+    <div class="rng" id="pRng"></div>
+    <div class="chart" id="pChart"></div>
+    <p class="note" style="margin:8px 0 0">Total value = your current shares × each day's closing price, plus cash. It assumes you held today's shares the whole time, so values before your Dec 4 snapshot are estimates.</p>
+  </div>
+  <h2 style="margin-top:32px">Holdings</h2>
+  <div class="tcard scroll"><table><thead><tr><th>Holding</th><th>Price</th><th>Today</th><th>Value</th><th class="hide-sm">Share</th><th>Gain</th><th class="hide-sm">1 month</th></tr></thead><tbody id="tb"><tr><td colspan="7" class="note">Loading…</td></tr></tbody></table></div>
+  <p class="note">Tap a holding for its chart and forecast. Gain is against what you paid.</p>
+  <div class="cols" style="margin-top:20px">
+    <div class="card"><h2>Prices</h2><p class="note">Closing prices, news and forecasts refresh automatically every weekday at 5:23 PM Eastern (4:23 PM Central). This page is a copy of my Claude portfolio, updated when Claude syncs it.</p><p class="note" id="syncNote"></p><button class="act" id="btnPx" hidden>Update prices now</button><div class="msg" id="pxMsg" role="status"></div></div>
+    <div class="card" hidden><h2>Record a buy or sell</h2>
+      <form id="trade"><div class="row">
+        <div><label for="tSide">Type</label><select id="tSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></div>
+        <div><label for="tSym">Symbol</label><input id="tSym" list="syms" autocomplete="off" required placeholder="NVDA"></div>
+        <div><label for="tQty">Shares</label><input id="tQty" type="number" step="any" min="0" required></div></div>
+        <label for="tAmt">Total paid or received ($)</label><input id="tAmt" type="number" step="any" min="0" required><datalist id="syms"></datalist>
+        <button class="act" type="submit">Save trade</button> <button type="button" class="act ghost" id="btnUndo" disabled>Undo last trade</button>
+        <div class="msg" id="tMsg" role="status"></div></form>
+      <details><summary>Recent trades and cash</summary><div id="trades" class="note" style="margin-top:8px">None recorded yet.</div>
+        <label for="cashIn">Cash in money market ($)</label><div class="row" style="grid-template-columns:minmax(0,1fr) auto"><input id="cashIn" type="number" step="any" min="0"><button type="button" class="act" id="btnCash" style="margin-top:0">Save</button></div></details>
+    </div>
+  </div>
+</div></section>
+
+<section id="v-holding" class="band" hidden><div class="wrap">
+  <h2 id="hTitle"></h2><p class="note" id="hSub"></p>
+  <div class="term"><div class="rng" id="hRng"></div><div class="chart" id="hChart"></div><p class="note" id="hNote" style="margin:8px 0 0"></p></div>
+  <div class="kv" id="hKv"></div>
+  <div class="cols"><div class="card"><h3>Analyst forecast</h3><div id="hFc" class="note">No forecast saved yet.</div></div><div class="card news"><h3>Recent news</h3><div id="hNews" class="note">No news saved yet.</div></div></div>
+</div></section>
+
+<section id="v-calendar" class="band" hidden><div class="wrap">
+  <h2 id="cTitle">Daily gains and losses</h2>
+  <p class="note">Each square is a trading day: green when the portfolio gained, red when it lost; darker means a bigger move. The last column is the week's total. Based on your current shares, so earlier days are estimates.</p>
+  <div class="kv" id="cKv"></div>
+  <div class="legend" id="cLeg"></div>
+  <div class="cal" id="cal"></div>
+</div></section>
+
+<section id="v-news" class="band" hidden><div class="wrap">
+  <h2>News, forecasts and suggestions</h2>
+  <p class="note" id="nAsof">Not researched yet.</p>
+  <div class="cols">
+    <div class="card"><h3>Suggestions for your portfolio</h3><div id="nSug" class="note">None yet.</div></div>
+    <div class="card news"><h3>Market news</h3><div id="nMkt" class="note">None yet.</div></div>
+  </div>
+  <h2 style="margin-top:28px">Analyst price targets (12 months)</h2>
+  <div class="tcard scroll"><table><thead><tr><th>Holding</th><th>Price</th><th>Low</th><th>Average</th><th>High</th><th>To average</th><th class="hide-sm">Rating</th></tr></thead><tbody id="nFc"></tbody></table></div>
+  <p class="note">Forecasts are Wall Street analysts' published targets, gathered by Claude from public sources. They are often wrong and aren't advice; Claude isn't a licensed financial adviser.</p>
+</div></section>
+</main>
+
+<script>
+{
+const SERVER="Alpha Vantage MCP Server", TOOL="GLOBAL_QUOTE";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=x=>{const n=Number(x);return isFinite(n)?n:0};
+const usd=(n,sign)=>(sign&&n>0?"+":n<0?"−":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=n=>(n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(2)+"%";
+const cls=n=>n>0?"pos":n<0?"neg":"";
+const safeUrl=u=>/^https:\/\//.test(String(u||""))?String(u):null;
+let hLoaded=false,H=null,P=null,HX=null,CL={},INS=null,db=null;
+
+function series(sym){
+  const out=[]; if(HX&&HX.s[sym]) HX.d.forEach((d,i)=>{const v=HX.s[sym].d[i]; if(v!=null) out.push([d,v]);});
+  const last=out.length?out[out.length-1][0]:"";
+  Object.keys(CL).sort().forEach(d=>{ if(d>last&&CL[d]&&CL[d][sym]!=null) out.push([d,num(CL[d][sym])]); });
+  return out;
+}
+function weekly(sym){ const out=[]; if(HX&&HX.s[sym]) HX.w.forEach((d,i)=>{const v=HX.s[sym].w[i]; if(v!=null) out.push([d,v]);}); return out; }
+function priceOf(sym){ const q=P&&P.quotes&&P.quotes[sym]; if(q&&num(q.price)) return {price:num(q.price),prev:num(q.prev)||num(q.price)}; const s=series(sym); return s.length?{price:s.at(-1)[1],prev:(s.at(-2)||s.at(-1))[1]}:{price:0,prev:0}; }
+function positions(){ return H&&Array.isArray(H.positions)?H.positions.filter(p=>num(p.qty)>0):[]; }
+function portSeries(){
+  const pos=positions(),cash=num(H&&H.cash),map=new Map(),cnt=new Map();
+  pos.forEach(p=>series(p.symbol).forEach(([d,v])=>{map.set(d,(map.get(d)||0)+v*num(p.qty));cnt.set(d,(cnt.get(d)||0)+1);}));
+  return [...map.keys()].filter(d=>cnt.get(d)===pos.length).sort().map(d=>[d,map.get(d)+cash]);
+}
+
+let LW=null;
+const libReady=new Promise(res=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js";sc.async=true;sc.onload=()=>{LW=window.LightweightCharts||null;res();};sc.onerror=()=>res();document.head.appendChild(sc);setTimeout(res,8000);});
+function svgChart(el){ // built-in fallback when the chart library can't load
+  el.style.position="relative"; el.innerHTML='<svg style="position:absolute;inset:0;width:100%;height:100%"></svg><div class="tip" style="position:absolute;top:6px;left:8px;font:600 13px Inter;color:#0f1f1b;background:rgba(255,255,255,.9);padding:2px 6px;border-radius:6px"></div>';
+  const svg=el.firstChild,tip=el.lastChild; let D=[],C="#0a8f5b";
+  const fmtT=t=>typeof t==="number"?new Date(t*1000).toISOString().slice(11,16):t;
+  function draw(){ const W=el.clientWidth,Hh=el.clientHeight; if(!D.length||!W){svg.innerHTML="";return;} const v=D.map(d=>d[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,pad=10;
+    const X=i=>pad+i/(Math.max(1,D.length-1))*(W-pad*2-56),Y=x=>pad+(1-(x-mn)/r)*(Hh-pad*2-18);
+    const line=D.map((d,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(d[1]).toFixed(1)).join("");
+    const g=[0,.5,1].map(t=>{const val=mn+r*(1-t),y=Y(val);return `<line x1="${pad}" x2="${W-56}" y1="${y}" y2="${y}" stroke="#f0f3f2"/><text x="${W-50}" y="${y+4}" font-size="11" fill="#6b7a76">${val.toFixed(2)}</text>`;}).join("");
+    svg.innerHTML=`<defs><linearGradient id="gf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${C}" stop-opacity=".18"/><stop offset="1" stop-color="${C}" stop-opacity="0"/></linearGradient></defs>${g}<path d="${line}L${X(D.length-1)},${Hh-18}L${X(0)},${Hh-18}Z" fill="url(#gf)"/><path d="${line}" fill="none" stroke="${C}" stroke-width="2"/><text x="${pad}" y="${Hh-4}" font-size="11" fill="#6b7a76">${esc(fmtT(D[0][0]))}</text><text x="${W-60}" y="${Hh-4}" font-size="11" fill="#6b7a76" text-anchor="end">${esc(fmtT(D.at(-1)[0]))}</text><line id="xh" y1="${pad}" y2="${Hh-18}" stroke="#9aa8a4" stroke-dasharray="3 3" visibility="hidden"/><circle id="xd" r="4.5" fill="${C}" stroke="#fff" stroke-width="2" visibility="hidden"/>`;
+    svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(D.length-1,Math.round((e.clientX-b.left-pad)/(W-pad*2-56)*(D.length-1)))),x=X(i),y=Y(D[i][1]);
+      const xh=svg.querySelector("#xh"),xd=svg.querySelector("#xd");xh.setAttribute("x1",x);xh.setAttribute("x2",x);xh.setAttribute("visibility","visible");xd.setAttribute("cx",x);xd.setAttribute("cy",y);xd.setAttribute("visibility","visible");tip.textContent=fmtT(D[i][0])+"  "+D[i][1].toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
+    svg.onpointerleave=()=>{tip.textContent="";svg.querySelectorAll("#xh,#xd").forEach(n=>n.setAttribute("visibility","hidden"));};
+  }
+  const ro=new ResizeObserver(draw); ro.observe(el);
+  return {svg:true,set(data,col){D=data;C=col;tip.textContent="";draw();}};
+}
+function mkChart(el){
+  if(!LW) return svgChart(el);
+  const c=LW.createChart(el,{autoSize:true,layout:{background:{color:"#ffffff"},textColor:"#6b7a76",fontFamily:"Inter",fontSize:12},grid:{vertLines:{visible:false},horzLines:{color:"#f0f3f2"}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false,timeVisible:true},crosshair:{mode:0,vertLine:{color:"#9aa8a4",style:2,labelBackgroundColor:"#0f1f1b"},horzLine:{color:"#9aa8a4",style:2,labelBackgroundColor:"#0f1f1b"}},handleScroll:false,handleScale:false});
+  const s=c.addAreaSeries({lineWidth:2,priceFormat:{type:"price",precision:2,minMove:.01}});
+  return {c,s};
+}
+const RANGES=["1D","1W","1M","6M","1Y","5Y"];
+function sliceRange(daily,wk,intr,r){
+  if(r==="1D") return intr;
+  const end=daily.length?daily.at(-1)[0]:null; if(!end) return [];
+  const back={"1W":7,"1M":31,"6M":183,"1Y":366}[r];
+  if(back){ const t=new Date(end+"T12:00:00Z"); t.setUTCDate(t.getUTCDate()-back); const from=t.toISOString().slice(0,10); return daily.filter(([d])=>d>=from); }
+  return wk.filter(([d])=>d<daily[0][0]).concat(daily);
+}
+function paint(ch,data,chgEl,isMoney){
+  if(!ch) return;
+  const up=data.length<2||data.at(-1)[1]>=data[0][1],col=up?"#0a8f5b":"#e5533d";
+  if(ch.svg){ ch.set(data,col); if(data.length>1){const a=data[0][1],b=data.at(-1)[1]; chgEl.textContent=(isMoney?usd(b-a,true)+" · ":"")+pct((b/a-1)*100); chgEl.style.color=col;} else chgEl.textContent=""; return; }
+  ch.s.applyOptions({lineColor:col,topColor:up?"rgba(10,143,91,.18)":"rgba(229,83,61,.18)",bottomColor:"rgba(255,255,255,0)",lineWidth:2,crosshairMarkerRadius:5,crosshairMarkerBorderColor:"#fff"});
+  ch.s.setData(data.map(([t,v])=>({time:t,value:v})));
+  ch.c.timeScale().fitContent();
+  if(data.length>1){ const a=data[0][1],b=data.at(-1)[1]; chgEl.textContent=(isMoney?usd(b-a,true)+" · ":"")+pct((b/a-1)*100); chgEl.style.color=col; } else chgEl.textContent="";
+}
+function rangeBar(el,def,on){
+  el.innerHTML=RANGES.map(k=>`<button type="button" data-r="${k}" class="${k===def?"on":""}">${k}</button>`).join("")+'<span class="chg"></span>';
+  el.addEventListener("click",e=>{const b=e.target.closest("button[data-r]"); if(!b) return; el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); on(b.dataset.r);});
+  return el.querySelector(".chg");
+}
+const intraTimes=()=>HX?HX.i.map(t=>Math.floor(Date.parse(HX.d.at(-1)+"T"+t+":00Z")/1000)-5*3600):[];
+let pCh=null,pR="6M",pChg=null,hCh=null,hR="1Y",hChg=null,curSym=null;
+function drawPortfolio(){
+  if(!pCh||!HX) return; const pos=positions(),cash=num(H&&H.cash); if(!pos.length) return;
+  const wkMap=new Map(); pos.forEach(p=>weekly(p.symbol).forEach(([d,v])=>wkMap.set(d,(wkMap.get(d)||0)+v*num(p.qty))));
+  const wk=[...wkMap.keys()].sort().map(d=>[d,wkMap.get(d)+cash]);
+  const intr=intraTimes().map((t,i)=>[t,pos.reduce((a,p)=>a+num(p.qty)*num(((HX.s[p.symbol]||{}).i||[])[i]),0)+cash]);
+  paint(pCh,sliceRange(portSeries(),wk,intr,pR),pChg,true);
+}
+function drawHolding(){
+  if(!hCh||!curSym||!HX) return; const s=HX.s[curSym];
+  const intr=s?intraTimes().map((t,i)=>[t,s.i[i]]).filter(x=>x[1]!=null):[];
+  paint(hCh,sliceRange(series(curSym),weekly(curSym),intr,hR),hChg,false);
+  $("hNote").textContent=hR==="1D"?"1D shows 15-minute prices (New York time) for the last full trading day, "+HX.d.at(-1)+". Live intraday prices aren't connected yet.":"Daily closing prices; 5Y uses weekly closes before the last year. Source: Yahoo Finance, saved through "+HX.asOf+"; later days come from your price updates.";
+}
+
+function spark(sym){ const s=series(sym).slice(-22).map(x=>x[1]); if(s.length<2) return ""; const mn=Math.min(...s),mx=Math.max(...s),r=mx-mn||1;
+  const pts=s.map((v,i)=>`${(i/(s.length-1)*90).toFixed(1)},${(26-(v-mn)/r*24).toFixed(1)}`).join(" ");
+  return `<svg class="spark" viewBox="0 0 90 28" aria-hidden="true"><polyline fill="none" stroke="${s.at(-1)>=s[0]?"var(--up)":"var(--down)"}" stroke-width="1.6" points="${pts}"/></svg>`; }
+function renderTop(){
+  if(!H){ if(hLoaded) $("tb").innerHTML='<tr><td colspan="7" class="note">No holdings saved yet.</td></tr>'; return; }
+  const rows=positions().map(p=>{const {price,prev}=priceOf(p.symbol),q=num(p.qty),v=price*q;return {...p,q,price,prev,v,day:(price-prev)*q,dp:prev?(price/prev-1)*100:0,g:v-num(p.cost)};}).sort((a,b)=>b.v-a.v);
+  const cash=num(H.cash),stocks=rows.reduce((a,r)=>a+r.v,0),tot=stocks+cash||1,day=rows.reduce((a,r)=>a+r.day,0),cost=rows.reduce((a,r)=>a+num(r.cost),0),g=stocks-cost;
+  $("fTotal").textContent=usd(stocks+cash); $("fCash").textContent=usd(cash);
+  const PAL=["#0a8f5b","#2fb67a","#6fcf97","#a7e0bf","#0f1f1b","#47605a","#8fa39d","#c9d4d1","#f2b84b","#e5533d","#7aa5d8"];
+  $("alloc").innerHTML=rows.map((r,i)=>`<i style="flex:${(r.v/tot*100).toFixed(3)} 1 0;background:${PAL[i%PAL.length]}" title="${esc(r.symbol)} ${(r.v/tot*100).toFixed(1)}%"></i>`).join("")+`<i style="flex:${(cash/tot*100).toFixed(3)} 1 0;background:#e7ecea" title="Cash"></i>`;
+  $("allocl").innerHTML=rows.slice(0,6).map((r,i)=>`<span><b style="background:${PAL[i%PAL.length]}"></b>${esc(r.symbol)} ${(r.v/tot*100).toFixed(0)}%</span>`).join("")+(rows.length>6?`<span>+${rows.length-6} more</span>`:"");
+  $("fDay").textContent=usd(day,true); $("fDay").className="v "+cls(day); $("fDayPct").textContent=pct(stocks-day?day/(stocks-day)*100:0);
+  $("fGain").textContent=usd(g,true); $("fGain").className="v "+cls(g); $("fGainPct").textContent=pct(cost?g/cost*100:0)+" on "+usd(cost)+" invested";
+  const asOf=P&&P.asOf?new Date(P.asOf).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):(HX?HX.asOf:"");
+  $("asof").textContent="Prices as of "+asOf+" · "+((P&&P.source)||"saved prices");
+  $("tb").innerHTML=rows.map(r=>`<tr class="lnk" data-sym="${esc(r.symbol)}" tabindex="0"><td><div class="hold"><span class="tick">${esc(r.symbol.slice(0,4))}</span><div><b>${esc(r.name||r.symbol)}</b><small>${esc(r.symbol)} · ${r.q.toLocaleString("en-US",{maximumFractionDigits:4})} sh</small></div></div></td><td>${usd(r.price)}</td><td class="${cls(r.day)}">${usd(r.day,true)}<small>${pct(r.dp)}</small></td><td><b>${usd(r.v)}</b></td><td class="hide-sm">${(r.v/tot*100).toFixed(1)}%</td><td class="${cls(r.g)}">${usd(r.g,true)}<small>${pct(num(r.cost)?r.g/num(r.cost)*100:0)}</small></td><td class="hide-sm">${spark(r.symbol)}</td></tr>`).join("")+`<tr><td><div class="hold"><span class="tick">$</span><div><b>Cash</b><small>Money market</small></div></div></td><td></td><td></td><td><b>${usd(cash)}</b></td><td class="hide-sm">${(cash/tot*100).toFixed(1)}%</td><td></td><td class="hide-sm"></td></tr>`;
+  $("syms").innerHTML=(H.positions||[]).map(p=>`<option value="${esc(p.symbol)}">`).join(""); $("cashIn").value=cash.toFixed(2);
+  const tr=(H.trades||[]).slice(-10).reverse(); $("trades").innerHTML=tr.length?tr.map(t=>`<div>${esc(String(t.at).slice(0,10))}: ${esc(t.side)} ${esc(t.qty)} ${esc(t.symbol)} for ${esc(usd(num(t.amount)))}</div>`).join(""):"None recorded yet.";
+  $("btnUndo").disabled=!(H.trades||[]).length||!db;
+  $("nav").innerHTML=[["overview","Overview"],["calendar","Calendar"],["news","News & forecasts"]].concat(rows.map(r=>["h-"+r.symbol,r.symbol])).map(([h,l])=>`<a href="#${esc(h)}" data-h="${esc(h)}">${esc(l)}</a>`).join("");
+  markNav();
+}
+function renderHolding(sym){
+  const p=(H&&H.positions||[]).find(x=>x.symbol===sym); if(!p){ $("hTitle").textContent=H?sym+" isn't in your holdings":"Loading…"; return; }
+  const {price,prev}=priceOf(sym),q=num(p.qty),v=price*q,g=v-num(p.cost),y=series(sym).slice(-252).map(x=>x[1]);
+  $("hTitle").textContent=sym+" · "+usd(price);
+  $("hSub").innerHTML=`${esc(p.name)} · <span class="${cls(price-prev)}">${usd(price-prev,true)} (${pct(prev?(price/prev-1)*100:0)}) on the day</span>`;
+  $("hKv").innerHTML=[["Your shares",q.toLocaleString("en-US",{maximumFractionDigits:4})],["Your value",usd(v)],["Paid per share",usd(q?num(p.cost)/q:0)],["Your gain",`<em class="${cls(g)}" style="font-style:normal">${usd(g,true)}</em>`],["1-year high",y.length?usd(Math.max(...y)):"—"],["1-year low",y.length?usd(Math.min(...y)):"—"]].map(([k,val])=>`<div><span>${k}</span><b>${val}</b></div>`).join("");
+  const f=INS&&INS.holdings&&INS.holdings[sym];
+  $("hFc").innerHTML=f&&f.target?`<p><b>${usd(num(f.target.avg))}</b> average 12-month analyst target (range ${usd(num(f.target.low))} to ${usd(num(f.target.high))}), ${pct((num(f.target.avg)/price-1)*100)} from the current price. Consensus: ${esc(f.rating||"n/a")}.</p><p>${esc(f.outlook||"")}</p><p class="note">${esc(f.targetSource||"")}</p>`:"No forecast saved yet.";
+  $("hNews").innerHTML=f&&f.news&&f.news.length?"<ul>"+f.news.map(n=>{const u=safeUrl(n.url);return `<li>${u?`<a href="${esc(u)}">${esc(n.title)}</a>`:esc(n.title)} <span class="tag">${esc(n.date||"")}</span><br><span class="note">${esc(n.summary||"")}</span></li>`}).join("")+"</ul>":"No news saved yet.";
+  if(!hCh){ hCh=mkChart($("hChart")); hChg=rangeBar($("hRng"),hR,r=>{hR=r;drawHolding();}); }
+  curSym=sym; drawHolding();
+}
+function shade(v,max){ const t=Math.min(1,Math.abs(v)/(max||1)),l=94-t*46; return v>=0?`hsl(155 60% ${l.toFixed(0)}%)`:`hsl(8 78% ${l.toFixed(0)}%)`; }
+function renderCalendar(){
+  const ps=portSeries(); if(ps.length<2){ $("cal").innerHTML='<p class="note">Not enough price history yet.</p>'; return; }
+  const ch=ps.slice(1).map((x,i)=>[x[0],x[1]-ps[i][1]]),byDay=new Map(ch);
+  const mags=ch.map(x=>Math.abs(x[1])).sort((a,b)=>a-b),max=mags[Math.floor(mags.length*.95)]||1;
+  const last=ch.at(-1),yr=last[0].slice(0,4),inYr=ch.filter(x=>x[0].startsWith(yr)),ytd=inYr.reduce((a,x)=>a+x[1],0);
+  const ws=new Date(last[0]+"T12:00:00Z"); ws.setUTCDate(ws.getUTCDate()-((ws.getUTCDay()+6)%7)); const wsS=ws.toISOString().slice(0,10);
+  const wk=ch.filter(x=>x[0]>=wsS).reduce((a,x)=>a+x[1],0);
+  const best=inYr.reduce((a,x)=>x[1]>a[1]?x:a,inYr[0]),worst=inYr.reduce((a,x)=>x[1]<a[1]?x:a,inYr[0]);
+  $("cKv").innerHTML=[["Last day ("+last[0].slice(5)+")",last[1]],["This week",wk],[yr+" so far",ytd],["Best day ("+best[0].slice(5)+")",best[1]],["Worst day ("+worst[0].slice(5)+")",worst[1]]].map(([k,v])=>`<div><span>${k}</span><b class="${cls(v)}">${usd(v,true)}</b></div>`).join("")+`<div><span>${yr} up / down days</span><b>${inYr.filter(x=>x[1]>0).length} / ${inYr.filter(x=>x[1]<0).length}</b></div>`;
+  $("cTitle").textContent=(ytd>=0?"Up ":"Down ")+usd(Math.abs(ytd))+" in "+yr+" so far";
+  $("cLeg").innerHTML="Loss "+[-1,-.6,-.25,.25,.6,1].map(t=>`<i style="background:${shade(t*max,max)}"></i>`).join("")+" Gain · darkest = "+usd(max)+" or more in a day";
+  const months=[...new Set(ch.map(x=>x[0].slice(0,7)))].reverse();
+  $("cal").innerHTML=months.map(m=>{
+    const [Y,M]=m.split("-").map(Number),first=new Date(Date.UTC(Y,M-1,1)),days=new Date(Date.UTC(Y,M,0)).getUTCDate();
+    let cells="",wsum=0,col=0,tot=0,any=false;
+    const wkCell=()=>`<div class="wk" style="background:${any?shade(wsum,max*2.5):"transparent"}">${any?usd(wsum,true):""}</div>`;
+    for(let d=1;d<=days;d++){ const wd=(new Date(Date.UTC(Y,M-1,d)).getUTCDay()+6)%7; if(wd>4) continue;
+      if(cells===""){ for(let k=0;k<wd;k++) cells+='<div class="c x"></div>'; col=wd; }
+      const key=m+"-"+String(d).padStart(2,"0"),v=byDay.get(key);
+      cells+=v==null?`<div class="c x"><i>${d}</i></div>`:`<div class="c" style="background:${shade(v,max)}" title="${key}: ${usd(v,true)}"><i>${d}</i><b>${(v>0?"+":v<0?"−":"")+Math.round(Math.abs(v))}</b></div>`;
+      if(v!=null){wsum+=v;tot+=v;any=true;} col++;
+      if(col===5){ cells+=wkCell(); col=0; wsum=0; any=false; }
+    }
+    if(col>0){ while(col<5){cells+='<div class="c x"></div>';col++;} cells+=wkCell(); }
+    const name=first.toLocaleString("en-US",{month:"long",year:"numeric",timeZone:"UTC"});
+    return `<div class="mon"><h3>${name}<span class="${cls(tot)}">${usd(tot,true)}</span></h3><div class="grid">${["M","T","W","T","F","Week"].map(x=>`<div class="hd">${x}</div>`).join("")}${cells}</div></div>`;
+  }).join("");
+}
+function newsList(arr){ return "<ul>"+arr.map(n=>{const u=safeUrl(n.url);return `<li>${u?`<a href="${esc(u)}">${esc(n.title)}</a>`:esc(n.title)} <span class="tag">${esc(n.date||"")}</span><br><span class="note">${esc(n.summary||"")}</span></li>`}).join("")+"</ul>"; }
+function renderNews(){
+  if(!INS) return;
+  $("nAsof").textContent="Researched "+(INS.asOf||"")+". "+(INS.note||"");
+  $("nSug").innerHTML=(INS.suggestions||[]).length?"<ul>"+INS.suggestions.map(s=>`<li><b>${esc(s.title)}</b><br>${esc(s.detail)}</li>`).join("")+"</ul>":"None yet.";
+  $("nMkt").innerHTML=(INS.market||[]).length?newsList(INS.market):"None yet.";
+  const hs=INS.holdings||{};
+  $("nFc").innerHTML=positions().map(p=>{const f=hs[p.symbol]||{},t=f.target||{},pr=priceOf(p.symbol).price,up=t.avg&&pr?(num(t.avg)/pr-1)*100:null;
+    return `<tr class="lnk" data-sym="${esc(p.symbol)}" tabindex="0"><td><b>${esc(p.symbol)}</b></td><td>${usd(pr)}</td><td>${t.low?usd(num(t.low)):"—"}</td><td>${t.avg?usd(num(t.avg)):"—"}</td><td>${t.high?usd(num(t.high)):"—"}</td><td class="${up==null?"":cls(up)}">${up==null?"—":pct(up)}</td><td class="hide-sm">${esc(f.rating||"—")}</td></tr>`}).join("");
+}
+function renderAll(){ renderTop(); drawPortfolio(); renderNews(); if(!$("v-calendar").hidden) renderCalendar(); if(curSym&&!$("v-holding").hidden) renderHolding(curSym); }
+
+const VIEWS=["overview","holding","calendar","news"];
+function markNav(){ const h=location.hash.slice(1)||"overview"; document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.h===h)); }
+function route(){
+  const h=location.hash.slice(1)||"overview"; let v=h.startsWith("h-")?"holding":h; if(!VIEWS.includes(v)) v="overview";
+  VIEWS.forEach(k=>$("v-"+k).hidden=k!==v);
+  if(v==="holding") renderHolding(h.slice(2)); if(v==="calendar") renderCalendar(); if(v==="overview") requestAnimationFrame(drawPortfolio);
+  markNav();
+}
+addEventListener("hashchange",()=>{ route(); const n=document.querySelector("nav"); if(scrollY>n.offsetTop) scrollTo(0,n.offsetTop); });
+document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest("tr.lnk"); if(r) location.hash="h-"+r.dataset.sym;});
+document.addEventListener("keydown",e=>{const r=e.target.closest&&e.target.closest("tr.lnk"); if(r&&e.key==="Enter") location.hash="h-"+r.dataset.sym;});
+
+async function saveH(next,el,ok){ if(!db){el.textContent="Can't save: sign in to Claude to keep changes.";return false;} try{await db.doc("portfolio/holdings").set(next);el.textContent=ok;return true;}catch(e){el.textContent="Couldn't save ("+(e&&e.message||e)+"). Nothing changed.";return false;} }
+$("trade").addEventListener("submit",async ev=>{ev.preventDefault();
+  const side=$("tSide").value,sym=$("tSym").value.trim().toUpperCase(),qty=num($("tQty").value),amt=num($("tAmt").value);
+  if(!H||!sym||qty<=0){$("tMsg").textContent="Enter a symbol and a number of shares.";return;}
+  const next=JSON.parse(JSON.stringify(H)); next.trades=next.trades||[]; let p=next.positions.find(x=>x.symbol===sym);
+  if(side==="sell"){ if(!p||num(p.qty)<qty-1e-9){$("tMsg").textContent="You don't hold that many "+sym+" shares.";return;} p.cost=+(num(p.cost)*(1-qty/num(p.qty))).toFixed(2); p.qty=+(num(p.qty)-qty).toFixed(6); next.cash=+(num(next.cash)+amt).toFixed(2); }
+  else { if(!p){p={symbol:sym,name:"",qty:0,cost:0};next.positions.push(p);} p.qty=+(num(p.qty)+qty).toFixed(6); p.cost=+(num(p.cost)+amt).toFixed(2); }
+  next.trades.push({at:new Date().toISOString(),side,symbol:sym,qty,amount:amt,before:H.positions.find(x=>x.symbol===sym)||null,cashBefore:num(H.cash)});
+  if(await saveH(next,$("tMsg"),"Saved: "+side+" "+qty+" "+sym+".")) $("trade").reset();
+});
+$("btnUndo").addEventListener("click",async()=>{const t=(H.trades||[]).at(-1); if(!t) return; const next=JSON.parse(JSON.stringify(H)); next.trades.pop(); next.positions=next.positions.filter(x=>x.symbol!==t.symbol); if(t.before) next.positions.push(t.before); next.cash=t.cashBefore; await saveH(next,$("tMsg"),"Undid "+t.side+" of "+t.qty+" "+t.symbol+".");});
+$("btnCash").addEventListener("click",async()=>{ if(H) await saveH({...H,cash:+num($("cashIn").value).toFixed(2)},$("tMsg"),"Cash saved.");});
+function parseQuote(payload){ const s=typeof payload==="string"?payload:JSON.stringify(payload); const g=re=>{const m=s.match(re);return m?Number(m[1]):NaN;};
+  const price=g(/05\. price\\?"?\s*:\s*\\?"?([\d.]+)/),prev=g(/08\. previous close\\?"?\s*:\s*\\?"?([\d.]+)/),dm=s.match(/07\. latest trading day\\?"?\s*:\s*\\?"?(\d{4}-\d\d-\d\d)/);
+  if(!(price>0)) throw new Error(/rate limit|frequency|25 requests|premium/i.test(s)?"rate limit":"no price in reply"); return {price,prev:prev>0?prev:price,day:dm?dm[1]:null}; }
+$("btnPx").addEventListener("click",async()=>{
+  const btn=$("btnPx"),msg=$("pxMsg"),mcp=await claude.use("mcp");
+  if(!mcp){msg.textContent="The Alpha Vantage connector isn't available here. Connect it in Claude's Settings → Connectors, then reopen this page.";return;} if(!H) return;
+  btn.disabled=true; const syms=positions().map(p=>p.symbol),quotes={...((P&&P.quotes)||{})},failed=[],closes={}; let day=null;
+  for(const [i,sym] of syms.entries()){ msg.textContent=`Getting ${sym} (${i+1} of ${syms.length})…`;
+    try{const r=await mcp.callTool(SERVER,TOOL,{symbol:sym}); const q=parseQuote(r&&"payload" in r?r.payload:r); quotes[sym]={price:q.price,prev:q.prev}; if(q.day){day=q.day; (closes[q.day]=closes[q.day]||{})[sym]=q.price;}}
+    catch(e){const code=e&&e.code; const stop={server_not_connected:"Add the Alpha Vantage connector in Claude's Settings → Connectors, then try again.",needs_reauth:"Reconnect Alpha Vantage in Claude's Settings → Connectors.",not_in_manifest:"Alpha Vantage isn't allowed for this page. Allow it when asked, then try again.",approval_required:"Press the button again and choose Allow for Alpha Vantage.",selection_required:"Choose which Alpha Vantage connection to use when Claude asks.",blocked_by_policy:"Your organization blocks this connector."}[code];
+      if(stop){msg.textContent=stop;btn.disabled=false;return;} failed.push(sym+" ("+(code==="tool_error"?"no quote":(code||(e&&e.message)||"error"))+")");}
+  }
+  const got=syms.length-failed.length;
+  if(got>0&&db){ try{ await db.doc("prices/latest").set({asOf:new Date().toISOString(),source:"Alpha Vantage"+(day?", trading day "+day:""),quotes});
+    const merged={...CL}; for(const d of Object.keys(closes)) merged[d]={...(CL[d]||{}),...closes[d]}; if(Object.keys(closes).length) await db.doc("prices/closes").set(merged); }catch(e){} }
+  msg.textContent=got===syms.length?"All "+got+" prices updated.":`Updated ${got} of ${syms.length}. Kept the last saved price for: ${failed.join(", ")}.`; btn.disabled=false;
+});
+
+(async()=>{
+  const timer=setTimeout(()=>{ if(!H) $("asof").textContent="Still waiting for your saved holdings. Make sure you're signed in to Claude, then reload."; },8000);
+  route();
+  const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+  withTimeout(fetch("history.json").then(r=>r.ok?r.json():null).catch(()=>null),10000).then(d=>{ HX=d; if(!d) $("pChart").innerHTML='<p class="note">Price history didn\'t load. Reload to try again.</p>'; renderAll(); route(); });
+  libReady.then(()=>{ pCh=mkChart($("pChart")); if(pCh) pChg=rangeBar($("pRng"),pR,r=>{pR=r;drawPortfolio();}); drawPortfolio(); if(!$("v-holding").hidden&&curSym) renderHolding(curSym); });
+  const data=await withTimeout(fetch("portfolio-data.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),10000);
+  clearTimeout(timer);
+  if(!data){ $("asof").textContent="Couldn't load the portfolio data. Reload to try again."; return; }
+  hLoaded=true; H=data.holdings; P=data.prices; CL=data.closes||{}; INS=data.insights;
+  if(data.syncedAt) $("syncNote").textContent="Last synced "+new Date(data.syncedAt).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+".";
+  renderAll();
+})();
+}
+</script>
+</body>
+</html>
