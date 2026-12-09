@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-09T15:22:37Z",
+ "syncedAt": "2026-12-09T18:22:52Z",
  "holdings": {
   "cash": 57.79,
   "positions": [
@@ -73,51 +73,51 @@
   "trades": []
  },
  "prices": {
-  "asOf": "2026-12-09T01:05:03Z",
+  "asOf": "2026-12-09T18:07:40Z",
   "quotes": {
    "AAPL": {
-    "prev": 349.46,
-    "price": 354.05
+    "prev": 354.05,
+    "price": 351.39
    },
    "AVGO": {
-    "prev": 310.22,
-    "price": 312.04
+    "prev": 312.04,
+    "price": 312.79
    },
    "GOOGL": {
-    "prev": 287.75,
-    "price": 284.55
+    "prev": 284.55,
+    "price": 280.6
    },
    "JPM": {
-    "prev": 314.78,
-    "price": 311.53
+    "prev": 311.53,
+    "price": 312.29
    },
    "META": {
-    "prev": 650.6,
-    "price": 660.62
+    "prev": 660.62,
+    "price": 648.35
    },
    "MSFT": {
-    "prev": 458.57,
-    "price": 476.88
+    "prev": 476.88,
+    "price": 457.83
    },
    "MU": {
-    "prev": 678.12,
-    "price": 665.15
+    "prev": 665.15,
+    "price": 729.5
    },
    "NVDA": {
-    "prev": 130.87,
-    "price": 129.86
+    "prev": 129.86,
+    "price": 132.18
    },
    "PLTR": {
-    "prev": 177.56,
-    "price": 184.42
+    "prev": 184.42,
+    "price": 186.66
    },
    "TSLA": {
-    "prev": 368.12,
-    "price": 364.7
+    "prev": 364.7,
+    "price": 355.33
    },
    "VOO": {
-    "prev": 662.89,
-    "price": 665.88
+    "prev": 665.88,
+    "price": 664.25
    }
   },
   "source": "Finnhub (cloud)"
