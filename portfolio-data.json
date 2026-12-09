@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-08T15:22:43Z",
+ "syncedAt": "2026-12-09T15:22:37Z",
  "holdings": {
   "cash": 57.79,
   "positions": [
@@ -73,54 +73,54 @@
   "trades": []
  },
  "prices": {
-  "asOf": "2026-12-07T23:11:41Z",
+  "asOf": "2026-12-09T01:05:03Z",
   "quotes": {
    "AAPL": {
-    "prev": 345.87,
-    "price": 349.46
+    "prev": 349.46,
+    "price": 354.05
    },
    "AVGO": {
-    "prev": 317.18,
-    "price": 310.22
+    "prev": 310.22,
+    "price": 312.04
    },
    "GOOGL": {
-    "prev": 285.172,
-    "price": 287.75
+    "prev": 287.75,
+    "price": 284.55
    },
    "JPM": {
-    "prev": 317.85,
-    "price": 314.78
+    "prev": 314.78,
+    "price": 311.53
    },
    "META": {
-    "prev": 625.7,
-    "price": 650.6
+    "prev": 650.6,
+    "price": 660.62
    },
    "MSFT": {
-    "prev": 450,
-    "price": 458.57
+    "prev": 458.57,
+    "price": 476.88
    },
    "MU": {
-    "prev": 727.08,
-    "price": 678.12
+    "prev": 678.12,
+    "price": 665.15
    },
    "NVDA": {
-    "prev": 138.81,
-    "price": 130.87
+    "prev": 130.87,
+    "price": 129.86
    },
    "PLTR": {
-    "prev": 177.92,
-    "price": 177.56
+    "prev": 177.56,
+    "price": 184.42
    },
    "TSLA": {
-    "prev": 410.65,
-    "price": 368.12
+    "prev": 368.12,
+    "price": 364.7
    },
    "VOO": {
-    "prev": 669.37,
-    "price": 662.89
+    "prev": 662.89,
+    "price": 665.88
    }
   },
-  "source": "Alpha Vantage (cloud)"
+  "source": "Finnhub (cloud)"
  },
  "closes": {
   "2026-12-07": {
@@ -135,6 +135,19 @@
    "PLTR": 177.56,
    "TSLA": 368.12,
    "VOO": 662.89
+  },
+  "2026-12-08": {
+   "AAPL": 354.05,
+   "AVGO": 312.04,
+   "GOOGL": 284.55,
+   "JPM": 311.53,
+   "META": 660.62,
+   "MSFT": 476.88,
+   "MU": 665.15,
+   "NVDA": 129.86,
+   "PLTR": 184.42,
+   "TSLA": 364.7,
+   "VOO": 665.88
   }
  },
  "insights": {
