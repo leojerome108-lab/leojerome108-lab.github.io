@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-09T21:22:46Z",
+ "syncedAt": "2026-12-11T21:22:58Z",
  "holdings": {
   "cash": 57.79,
   "positions": [
@@ -73,51 +73,51 @@
   "trades": []
  },
  "prices": {
-  "asOf": "2026-12-09T21:11:00Z",
+  "asOf": "2026-12-11T21:11:26Z",
   "quotes": {
    "AAPL": {
-    "prev": 354.05,
-    "price": 352.27
+    "prev": 341.43,
+    "price": 338.65
    },
    "AVGO": {
-    "prev": 312.04,
-    "price": 316.37
+    "prev": 322.66,
+    "price": 350.5721
    },
    "GOOGL": {
-    "prev": 284.55,
-    "price": 282.54
+    "prev": 271.98,
+    "price": 268.85
    },
    "JPM": {
-    "prev": 311.53,
-    "price": 312.69
+    "prev": 303.18,
+    "price": 302.9
    },
    "META": {
-    "prev": 660.62,
-    "price": 651.17
+    "prev": 649.34,
+    "price": 687.34
    },
    "MSFT": {
-    "prev": 476.88,
-    "price": 457.89
+    "prev": 441.6,
+    "price": 439.91
    },
    "MU": {
-    "prev": 665.15,
-    "price": 739.08
+    "prev": 709.77,
+    "price": 756.75
    },
    "NVDA": {
-    "prev": 129.86,
-    "price": 132.9056
+    "prev": 125.57,
+    "price": 127.3899
    },
    "PLTR": {
-    "prev": 184.42,
-    "price": 188.41
+    "prev": 180.87,
+    "price": 179.83
    },
    "TSLA": {
-    "prev": 364.7,
-    "price": 349.02
+    "prev": 347.87,
+    "price": 349.122724
    },
    "VOO": {
-    "prev": 665.88,
-    "price": 666.08
+    "prev": 646.73,
+    "price": 648.43
    }
   },
   "source": "Finnhub (cloud)"
@@ -161,210 +161,231 @@
    "PLTR": 188.41,
    "TSLA": 349.02,
    "VOO": 666.08
+  },
+  "2026-12-10": {
+   "AAPL": 341.43,
+   "AVGO": 322.66,
+   "GOOGL": 271.98,
+   "JPM": 303.18,
+   "META": 649.34,
+   "MSFT": 441.6,
+   "MU": 709.77,
+   "NVDA": 125.57,
+   "PLTR": 180.87,
+   "TSLA": 347.87,
+   "VOO": 646.73
+  },
+  "2026-12-11": {
+   "AAPL": 338.65,
+   "AVGO": 350.5721,
+   "GOOGL": 268.85,
+   "JPM": 302.9,
+   "META": 687.34,
+   "MSFT": 439.91,
+   "MU": 756.75,
+   "NVDA": 127.3899,
+   "PLTR": 179.83,
+   "TSLA": 349.122724,
+   "VOO": 648.43
   }
  },
  "insights": {
-  "asOf": "Dec 6, 2026",
+  "asOf": "Dec 11, 2026",
   "holdings": {
    "AAPL": {
     "news": [
      {
-      "date": "Dec 5",
-      "title": "What Apple Shareholders Got Right",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-shareholders-got-200951763.html"
+      "date": "Dec 11",
+      "title": "Tim Cook and seven insiders sold $167.5 million in Apple stock",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tim-cook-seven-insiders-sold-175739583.html"
      },
      {
-      "date": "Dec 5",
-      "title": "Billionaire Duan Yongping's H&H International has 78% of its portfolio in 3 stocks, led by Apple",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/billionaire-duan-yongping-h-h-200132805.html"
+      "date": "Dec 11",
+      "title": "31% of Berkshire's portfolio is in Apple and Alphabet",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/31-berkshires-portfolio-invested-apple-172002525.html"
      }
     ],
     "rating": "Buy (38 analysts)",
     "target": {
-     "avg": 347.36,
+     "avg": 349.41,
      "high": 425,
      "low": 250
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6"
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11"
    },
    "AVGO": {
     "news": [
      {
-      "date": "Dec 5",
-      "title": "Oracle, Broadcom and Microsoft fell after OpenAI's reported revenue miss",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-broadcom-microsoft-fell-openai-193526942.html"
+      "date": "Dec 11",
+      "title": "Broadcom climbs 8% as Citi says Google demand is increasing",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-climbs-8-citi-says-180837542.html"
      },
      {
-      "date": "Dec 5",
-      "title": "Broadcom vs. Marvell: which is the better custom chip stock for 5 years?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-vs-marvell-technology-better-173502777.html"
+      "date": "Dec 11",
+      "title": "Broadcom guides Q1 to $38.7 billion",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-pays-cfo-20-2m-174519804.html"
      },
      {
-      "date": "Dec 5",
-      "title": "Chip stocks plunge as the SOX falls 6.4%",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/chip-stocks-plunge-sox-falls-160835316.html"
+      "date": "Dec 11",
+      "title": "Record backlogs cap a big week for AI hardware",
+      "url": "https://finance.yahoo.com/technology/ai/articles/record-backlogs-38-7-billion-174600835.html"
      }
     ],
     "rating": "Strong buy (47 analysts)",
     "target": {
-     "avg": 519.17,
-     "high": 660,
-     "low": 398.47
+     "avg": 503.88,
+     "high": 690,
+     "low": 350
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6"
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11"
    },
    "GOOGL": {
     "news": [
      {
-      "date": "Dec 6",
-      "title": "Constellation's Google power deal is large; the first added power is still years away",
-      "url": "https://finance.yahoo.com/energy/articles/constellation-google-deal-large-first-004510213.html"
+      "date": "Dec 11",
+      "title": "Why Alphabet stock dropped on Friday",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-alphabet-stock-dropped-friday-175959910.html"
      },
      {
-      "date": "Dec 6",
-      "title": "Prediction: the AI trade will do this by the end of 2027",
-      "url": "https://finance.yahoo.com/technology/ai/articles/prediction-ai-trade-end-2027-002002954.html"
+      "date": "Dec 11",
+      "title": "Broadcom climbs as Citi says Google demand is increasing",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-climbs-8-citi-says-180837542.html"
      }
     ],
-    "rating": "Strong buy (54 analysts)",
+    "rating": "Strong buy (55 analysts)",
     "target": {
-     "avg": 394.39,
+     "avg": 392.16,
      "high": 500,
      "low": 300
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6"
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11"
    },
    "JPM": {
     "news": [
      {
-      "date": "Dec 5",
-      "title": "Jobs report shakes up 2027 Fed rate bets",
-      "url": "https://finance.yahoo.com/economy/policy/articles/jobs-report-shakes-2027-fed-184700199.html"
+      "date": "Dec 11",
+      "title": "From betting apps to bankruptcy court, JPMorgan finds the true cost of gambling",
+      "url": "https://finance.yahoo.com/economy/articles/betting-apps-bankruptcy-court-jpmorgan-174252064.html"
      },
      {
-      "date": "Dec 5",
-      "title": "The JPMorgan sexual assault lawsuit is having one problem after another",
-      "url": "https://finance.yahoo.com/m/26f62e19-aa7d-34af-a5fd-c16af2a4d0b7/the-jpmorgan-sexual-assault.html"
+      "date": "Dec 11",
+      "title": "Mandarin Oriental Grand Cayman lands $335M JPMorgan loan",
+      "url": "https://finance.yahoo.com/real-estate/articles/mandarin-oriental-grand-cayman-lands-174408088.html"
      }
     ],
     "rating": "Buy (24 analysts)",
     "target": {
-     "avg": 373.13,
+     "avg": 372.92,
      "high": 425,
      "low": 312
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6"
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11"
    },
    "META": {
     "news": [
      {
-      "date": "Dec 5",
-      "title": "Mark Zuckerberg, Meta give Wall Street something to consider",
-      "url": "https://finance.yahoo.com/technology/ai/articles/mark-zuckerberg-meta-wall-street-231700451.html"
+      "date": "Dec 11",
+      "title": "Meta jumps as JPMorgan names it among top internet picks for 2027",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/meta-stock-jumps-jpmorgan-names-173050467.html"
      },
      {
-      "date": "Dec 5",
-      "title": "Meta has been dead money this year. Here's why you should buy the dip (Motley Fool opinion)",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/meta-platforms-dead-money-heres-185002733.html"
+      "date": "Dec 11",
+      "title": "JPMorgan turns bullish on 3 popular tech stocks for 2027",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-turns-bullish-3-popular-164809785.html"
      }
     ],
-    "rating": "Strong buy (58 analysts)",
+    "rating": "Strong buy (59 analysts)",
     "target": {
-     "avg": 844.26,
+     "avg": 842.92,
      "high": 1050,
      "low": 685
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6"
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11"
    },
    "MSFT": {
     "news": [
      {
-      "date": "Dec 5",
-      "title": "Microsoft deepens AI tie with multiyear Azure commitment",
-      "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-msft-deepens-ai-tie-210829951.html"
+      "date": "Dec 11",
+      "title": "Nebius sinks as Wells Fargo warns of neocloud project delays",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nebius-sinks-6-wells-fargo-180512401.html"
      },
      {
-      "date": "Dec 5",
-      "title": "Oracle, Broadcom and Microsoft fell after OpenAI's reported revenue miss",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-broadcom-microsoft-fell-openai-193526942.html"
+      "date": "Dec 11",
+      "title": "Goldman Sachs' latest AI move could reshape Wall Street",
+      "url": "https://finance.yahoo.com/technology/ai/articles/goldman-sachs-latest-ai-move-174958746.html"
      }
     ],
     "rating": "Strong buy (54 analysts)",
     "target": {
-     "avg": 636.18,
+     "avg": 636.55,
      "high": 870,
      "low": 440
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6"
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11"
    },
    "MU": {
     "news": [
      {
-      "date": "Dec 5",
-      "title": "Goldman Sachs breaks from Micron's CEO with a blunt 2028 verdict",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-breaks-micron-ceo-180700471.html"
+      "date": "Dec 11",
+      "title": "Stock market midday: tech shows signs of recovery, Micron climbs 7%",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-midday-dec-11-174129034.html"
      },
      {
-      "date": "Dec 5",
-      "title": "Cameron Dawson says Micron's margins 'fall a lot' in a downturn",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/cameron-dawson-says-micron-margins-225017488.html"
+      "date": "Dec 11",
+      "title": "Micron's CEO claims 30% lower power than competitors",
+      "url": "https://finance.yahoo.com/technology/articles/micron-ceo-claims-30-lower-173546769.html"
      },
      {
-      "date": "Dec 5",
-      "title": "Is Micron stock a buy right now?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-buy-now-182002011.html"
+      "date": "Dec 11",
+      "title": "Micron fell 3.97% despite a $35.16 billion buyback",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stocks-fall-3-97-173652919.html"
      }
     ],
     "rating": "Strong buy (45 analysts)",
     "target": {
-     "avg": 1499.69,
+     "avg": 1431.69,
      "high": 3000,
      "low": 361
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6. The range is unusually wide, so the average is less meaningful than usual."
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11. The range is unusually wide, so the average is less meaningful than usual."
    },
    "NVDA": {
     "news": [
      {
-      "date": "Dec 6",
-      "title": "S&P 500 breaks support; Nvidia delays its 10-Q filing",
-      "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html"
+      "date": "Dec 11",
+      "title": "Dow Jones futures: what to do after Nvidia leads market sell-off",
+      "url": "https://finance.yahoo.com/m/b19d4e2a-856c-39e3-ac8d-3888c07a4a0b/dow-jones-futures%3A-what-to-do.html"
      },
      {
-      "date": "Dec 4",
-      "title": "Buffett created a succession blueprint. Huang created a mess. (Barron's)",
-      "url": "https://finance.yahoo.com/m/f4beae88-0186-31f1-9056-4e724fcd27e3/buffett-created-a-succession.html"
+      "date": "Dec 11",
+      "title": "Cathie Wood sells Nvidia and Palantir",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-nvidia-palantir-132209876.html"
      },
      {
-      "date": "Dec 5",
-      "title": "Chip stocks plunge as the SOX falls 6.4%",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/chip-stocks-plunge-sox-falls-160835316.html"
+      "date": "Dec 11",
+      "title": "Nvidia pays CFO $20.2M for 11-day stint",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-pays-cfo-20-2m-174519804.html"
      }
     ],
-    "rating": "Buy (58 analysts)",
+    "rating": "Buy (59 analysts)",
     "target": {
-     "avg": 239.11,
-     "high": 369,
+     "avg": 232.6,
+     "high": 350,
      "low": 130
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6"
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11"
    },
    "PLTR": {
     "news": [
      {
-      "date": "Dec 6",
-      "title": "Here's what would get me off the sidelines on Palantir stock",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/heres-off-sidelines-palantir-stock-010102776.html"
+      "date": "Dec 11",
+      "title": "Palantir stock keeps falling; the Fed's latest move adds pressure",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/palantir-stock-keeps-falling-feds-172617025.html"
      },
      {
-      "date": "Dec 5",
-      "title": "Palantir was targeted by foreign espionage",
-      "url": "https://finance.yahoo.com/technology/ai/articles/palantir-technologies-pltr-targeted-foreign-051220640.html"
-     },
-     {
-      "date": "Dec 5",
-      "title": "ARK Invest sells PLTR, AMZN, SHOP and NET",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-led-ark-invest-035912848.html"
+      "date": "Dec 11",
+      "title": "Cathie Wood sells Nvidia and Palantir",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-nvidia-palantir-132209876.html"
      }
     ],
     "rating": "Buy (31 analysts)",
@@ -373,40 +394,45 @@
      "high": 274,
      "low": 80
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6"
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11"
    },
    "TSLA": {
     "news": [
      {
-      "date": "Dec 6",
-      "title": "Musk says demand exceeds production; Europe's November numbers back him",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/musk-says-demand-exceeds-production-002028194.html"
+      "date": "Dec 11",
+      "title": "Tesla on track for its worst week in 4 months",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tsla-stock-track-worst-week-173849333.html"
      },
      {
-      "date": "Dec 6",
-      "title": "Musk is '99% confident' FSD will work everywhere; China gave only a partial nod",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/musk-99-confident-fsd-everywhere-003557870.html"
+      "date": "Dec 11",
+      "title": "Wells Fargo says Tesla could break Uber and Lyft's duopoly",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-says-tesla-could-174153426.html"
+     },
+     {
+      "date": "Dec 11",
+      "title": "Tesla solar factory advances with 1,345-acre Fort Bend buy",
+      "url": "https://finance.yahoo.com/real-estate/articles/tesla-solar-factory-advances-1-171046657.html"
      }
     ],
-    "rating": "Buy (41 analysts)",
+    "rating": "Buy (42 analysts)",
     "target": {
-     "avg": 422.71,
+     "avg": 409.74,
      "high": 600,
      "low": 128.11
     },
-    "targetSource": "Yahoo Finance analyst consensus, Dec 6"
+    "targetSource": "Yahoo Finance analyst consensus, Dec 11"
    },
    "VOO": {
     "news": [
      {
-      "date": "Dec 4",
-      "title": "Vanguard economists see modest returns (5% to 8%) for U.S. stocks in 3 to 5 years",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/vanguard-economists-see-modest-returns-210502408.html"
+      "date": "Dec 11",
+      "title": "Can you retire a millionaire with only S&P 500 index funds?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/retire-millionaire-only-p-500-174001956.html"
      },
      {
-      "date": "Dec 5",
-      "title": "SCHD vs. VOO: which holds up better when the market drops?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/schd-vs-voo-one-holds-113502316.html"
+      "date": "Dec 11",
+      "title": "Prices fell 0.1% in November: what stocks did the last 6 times",
+      "url": "https://finance.yahoo.com/economy/articles/prices-fell-0-1-november-172032240.html"
      }
     ],
     "outlook": "VOO tracks the S&P 500, so it has no analyst price target. Vanguard's own economists expect about 5% to 8% a year for U.S. stocks over the next 3 to 5 years.",
@@ -415,34 +441,28 @@
   },
   "market": [
    {
-    "date": "Dec 5",
-    "summary": "The chip-stock index had its worst day in months on Dec 4; it hit your NVDA (−7.8%), AVGO (−7.8%) and MU (−4.5%).",
-    "title": "Chip stocks plunge as the SOX falls 6.4% a day after topping 10,000",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/chip-stocks-plunge-sox-falls-160835316.html"
+    "date": "Dec 11",
+    "summary": "Stocks bounced Friday as lower oil prices helped offset worries about AI spending.",
+    "title": "Stock market today: Dow, S&P 500, Nasdaq rise as falling oil prices offset AI jitters",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html"
    },
    {
-    "date": "Dec 6",
-    "summary": "Investor's Business Daily on the market's technical break and Nvidia's delayed quarterly filing.",
-    "title": "S&P 500 breaks support; Nvidia delays its 10-Q filing",
-    "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html"
+    "date": "Dec 11",
+    "summary": "Chip and tech names, several of which you own, recovered part of this week's losses.",
+    "title": "Stock market midday: tech shows signs of recovery, Micron climbs 7%",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-midday-dec-11-174129034.html"
    },
    {
-    "date": "Dec 5",
-    "summary": "The latest jobs numbers changed what traders expect from interest rates next year, which tends to move growth stocks most.",
-    "title": "Jobs report shakes up 2027 Fed rate bets",
-    "url": "https://finance.yahoo.com/economy/policy/articles/jobs-report-shakes-2027-fed-184700199.html"
+    "date": "Dec 11",
+    "summary": "Investor's Business Daily on the sell-off led by Nvidia, your largest holding.",
+    "title": "Dow Jones futures: what to do after Nvidia leads market sell-off; oil prices dive",
+    "url": "https://finance.yahoo.com/m/b19d4e2a-856c-39e3-ac8d-3888c07a4a0b/dow-jones-futures%3A-what-to-do.html"
    },
    {
-    "date": "Dec 5",
-    "summary": "Worries about AI spending paying off weighed on companies that sell to AI labs, including two you own.",
-    "title": "Oracle, Broadcom and Microsoft fell after OpenAI's reported revenue miss",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-broadcom-microsoft-fell-openai-193526942.html"
-   },
-   {
-    "date": "Dec 4",
-    "summary": "A reminder that long-run forecasts for the overall market are lower than recent years.",
-    "title": "Vanguard economists see modest 5% to 8% yearly returns for U.S. stocks over 3 to 5 years",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/vanguard-economists-see-modest-returns-210502408.html"
+    "date": "Dec 11",
+    "summary": "Cooler inflation data tends to matter for interest-rate expectations and growth stocks.",
+    "title": "Prices fell 0.1% in November; gasoline did all of it",
+    "url": "https://finance.yahoo.com/economy/articles/prices-fell-0-1-november-172032240.html"
    }
   ],
   "note": "Headlines and analyst targets from Yahoo Finance. Claude can't give personal buy or sell advice; the points below are observations about your mix of holdings.",
